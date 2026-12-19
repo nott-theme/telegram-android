@@ -8,6 +8,10 @@ Nótt and Dagr, the dark and light variants of [NOTT theme](https://github.com/n
 
 Send the `.attheme` file to **Saved Messages**, tap it, check the preview and tap **Apply**.
 
+### Chat background
+
+The theme sets colours only, not a picture. For the picture behind the chats, download **Shift** from [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers) or [nottlab.org/theme](https://nottlab.org/theme#wallpapers): `nott/shift-desktop.png` for Nótt, `dagr/shift-desktop.png` for Dagr. Then set it in **Settings → Chat Settings → Change Chat Wallpaper**.
+
 ## Manual install
 
 1. Download [NOTT Nótt.attheme](./NOTT%20Nótt.attheme) for dark or [NOTT Dagr.attheme](./NOTT%20Dagr.attheme) for light.
