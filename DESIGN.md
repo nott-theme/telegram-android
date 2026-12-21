@@ -1,26 +1,26 @@
 # Design notes
 
-Nótt and Dagr follow [NOTT for Telegram for macOS](https://github.com/nott-theme/telegram-macos). Both Android files are built by scripts/build.mjs from the local copy of `palette.json`. Edit the mapping in the script. Rebuild both files together.
+Nótt, Rökkr and Dagr follow [NOTT for Telegram for macOS](https://github.com/nott-theme/telegram-macos). All three Android files are built by scripts/build.mjs from the local copy of `palette.json`. Edit the mapping in the script. Rebuild the files together.
 
 ## Surfaces
 
-Night sits behind messages and settings groups. Base fills the list, action bar, composer, menus, dialogs, player and settings rows. Raised marks a pressed incoming bubble. Search fields use Raised on Nótt and Night on Dagr. Line separates rows with the same fill. Bubble shadows and scroll glow are clear. Other shadows use Night at 4%.
+Night sits behind messages and settings groups. Base fills the list, action bar, composer, menus, dialogs, player and settings rows. Raised marks a pressed incoming bubble. Search fields use Raised on Nótt and Rökkr and Night on Dagr. Line separates rows with the same fill. Bubble shadows and scroll glow are clear. Other shadows use Night at 4%.
 
-Selection fills outgoing bubbles, selected messages and the active tablet row. The row keeps the usual name and preview colours, so Dagr can use its own light Selection. Pinned rows use Raised. Pressing an outgoing bubble adds a little Night on Nótt or Base on Dagr. This keeps the controls legible. Selected text uses Selection, or a 16% Foreground tint inside an outgoing bubble.
+Selection fills outgoing bubbles, selected messages and the active tablet row. The row keeps the usual name and preview colours, so Dagr can use its own light Selection. Pinned rows use Raised. Pressing an outgoing bubble adds a little Night on Nótt and Rökkr or Base on Dagr. This keeps the controls legible. Selected text uses Selection, or a 16% Foreground tint inside an outgoing bubble.
 
 ## Messages
 
 Both bubbles use Foreground for text and Foreground 2 for times, views and checks. Android exposes the service and date colours. A Base pill holds Foreground 2 text on the flat Night wallpaper. Pictures live in [nott-theme/wallpapers](https://github.com/nott-theme/wallpapers).
 
-Links and reply titles use Blue. Dagr uses bright blue (ANSI 12) on outgoing messages. Android has one set of syntax colours for both directions. Code uses Cyan on Nótt and bright cyan (ANSI 14) on Dagr so it works on both fills. Comments use Foreground 2. The key list has no separate inline monospace text colour.
+Links and reply titles use Blue. Dagr uses bright blue (ANSI 12) on outgoing messages. Android has one set of syntax colours for both directions. Code uses Cyan on Nótt and Rökkr and bright cyan (ANSI 14) on Dagr so it works on both fills. Comments use Foreground 2. The key list has no separate inline monospace text colour.
 
 Group names use red, orange, violet, emerald, cyan, blue and bright blue. The last uses Android's Pink slot. Both ends of each avatar use the same deep Dagr accent under white initials. Archived avatars use Dagr Comment.
 
 ## Controls
 
-Android separates accent text from most fills. Nótt uses Core for text on Base. Dagr uses Core fill. Both use Core fill under white labels, on the send button and behind unread numbers. Switches, checks, selected icons and played audio use Core. Comment marks ordinary icons and unplayed audio. Focus stays neutral.
+Android separates accent text from most fills. Nótt uses Core for text on Base. Dagr uses Core fill. On Rökkr's lighter Base, Core is 4.2:1, so its accent text is the Rose accent at 6.8:1. All three use Core fill under white labels, on the send button and behind unread numbers. Switches, checks, selected icons and played audio use Core. Comment marks ordinary icons and unplayed audio. Focus stays neutral.
 
-Core falls below 3 on Dagr Selection. Controls shared with that surface, including list checks and outgoing play buttons, use Core fill on Dagr. The draft label mixes Foreground into Danger there. Secret chat names use deep green. Calls in the history list use status icons. Voice chat panels, the return bar, media controls and undo messages keep Nótt surfaces in both themes. Repeated gradient stops have equal colours.
+Core falls below 3 on Dagr Selection. Controls shared with that surface, including list checks and outgoing play buttons, use Core fill on Dagr. On Rökkr Selection Core is 2.8:1 and Core fill is lower still, so the same controls use the Rose accent at 4.5:1, and the glyphs on them are Base. The off track of a switch holds a white thumb, so it is Comment on Nótt and Dagr and Muted on Rökkr, where white on Comment is only 2.8:1. The draft label mixes Foreground into Danger there. Secret chat names use deep green. Calls in the history list use status icons. Voice chat panels, the return bar, media controls and undo messages stay dark: Rökkr's own surfaces on Rökkr, Nótt's on Nótt and Dagr. Repeated gradient stops have equal colours.
 
 ## Android files
 
@@ -32,911 +32,911 @@ Core falls below 3 on Dagr Selection. Controls shared with that surface, includi
 
 The build checks text at 4.5:1 and icons at 3:1 before rounding. A slash shows the surface under a translucent layer. White and Black stand for the brightest and darkest image pixels.
 
-There are no exceptions, though two pairs took some care. Android writes the muted unread count in the same white as the regular one, so the muted badge is Muted on Nótt (5.5:1) and Comment on Dagr (5.6:1). Time, views, checks and the photo loader sit on Night at 70 %, so white keeps 4.5:1 even over a white picture.
+There are no exceptions, though two pairs took some care. Android writes the muted unread count in the same white as the regular one, so the muted badge is Muted on Nótt (5.5:1) and Rökkr (4.7:1) and Comment on Dagr (5.6:1). Time, views, checks and the photo loader sit on Night at 70 %, so white keeps 4.5:1 even over a white picture.
 
 The table describes the file colours. The supplied sources cover the parser and colour map. They do not show every view that draws these colours.
 
 <!-- contrast:start -->
 
-| Pair | Minimum | Nótt | Dagr |
-| --- | ---: | ---: | ---: |
-| dialogTextBlack on dialogBackground | 4.5 | 15.48 | 17.88 |
-| dialogTextLink on dialogBackground | 4.5 | 9.90 | 5.43 |
-| dialogTextBlue on dialogBackground | 4.5 | 4.97 | 4.63 |
-| dialogTextBlue2 on dialogBackground | 4.5 | 4.97 | 4.63 |
-| dialogTextBlue4 on dialogBackground | 4.5 | 4.97 | 4.63 |
-| dialogTextGray on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogTextGray2 on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogTextGray3 on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogTextGray4 on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogTextHint on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogButton on dialogBackground | 4.5 | 4.97 | 4.63 |
-| dialogEmptyText on dialogBackground | 4.5 | 9.44 | 8.13 |
-| dialogIcon on dialogBackground | 3 | 5.55 | 5.60 |
-| dialogInputField on dialogBackground | 3 | 5.55 | 5.60 |
-| dialogInputFieldActivated on dialogBackground | 3 | 9.44 | 8.13 |
-| dialogRadioBackground on dialogBackground | 3 | 5.55 | 5.60 |
-| dialogRadioBackgroundChecked on dialogBackground | 3 | 4.97 | 3.67 |
-| dialogLineProgress on dialogBackground | 3 | 4.97 | 3.67 |
-| dialogEmptyImage on dialogBackground | 3 | 5.55 | 5.60 |
-| dialog_liveLocationProgress on dialogBackground | 3 | 4.97 | 3.67 |
-| dialogSearchText on dialogSearchBackground | 4.5 | 14.11 | 16.14 |
-| dialogSearchHint on dialogSearchBackground | 4.5 | 8.61 | 7.34 |
-| dialogSearchIcon on dialogSearchBackground | 3 | 5.06 | 5.05 |
-| dialogGiftsTabText on dialogGiftsBackground | 4.5 | 10.87 | 7.34 |
-| windowBackgroundWhiteBlueText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText2 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText3 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText4 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText5 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText6 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueText7 on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteBlueButton on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteGreenText on windowBackgroundWhite | 4.5 | 10.21 | 5.20 |
-| windowBackgroundWhiteGreenText2 on windowBackgroundWhite | 4.5 | 10.21 | 5.20 |
-| windowBackgroundWhiteGrayText on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText2 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText3 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText4 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText5 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText6 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText7 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteGrayText8 on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteBlackText on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| windowBackgroundWhiteHintText on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| windowBackgroundWhiteValueText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| windowBackgroundWhiteLinkText on windowBackgroundWhite | 4.5 | 9.90 | 5.43 |
-| windowBackgroundWhiteBlueHeader on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| text_RedRegular on windowBackgroundWhite | 4.5 | 8.04 | 4.66 |
-| text_RedBold on windowBackgroundWhite | 4.5 | 8.04 | 4.66 |
-| windowBackgroundWhiteGrayIcon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| windowBackgroundWhiteBlueIcon on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| windowBackgroundWhiteInputField on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| windowBackgroundWhiteInputFieldActivated on windowBackgroundWhite | 3 | 9.44 | 8.13 |
-| radioBackground on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| radioBackgroundChecked on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| switchTrack on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| switchTrackChecked on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| switch2Track on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| switch2TrackChecked on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| checkbox on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| checkboxSquareBackground on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| checkboxSquareUnchecked on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| progressCircle on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| windowBackgroundWhiteGrayText on windowBackgroundGray | 4.5 | 10.87 | 7.34 |
-| windowBackgroundWhiteBlackText on windowBackgroundGray | 4.5 | 17.82 | 16.14 |
-| emptyListPlaceholder on windowBackgroundGray | 4.5 | 10.87 | 7.34 |
-| key_graySectionText on graySection | 4.5 | 10.87 | 7.34 |
-| windowBackgroundWhiteBlackText on listSelectorSDK21/windowBackgroundWhite | 4.5 | 13.48 | 15.84 |
-| windowBackgroundWhiteGrayText on listSelectorSDK21/windowBackgroundWhite | 4.5 | 8.22 | 7.21 |
-| windowBackgroundWhiteBlackText on windowBackgroundWhiteLinkSelection/windowBackgroundWhite | 4.5 | 12.89 | 15.49 |
-| windowBackgroundWhiteLinkText on windowBackgroundWhiteLinkSelection/windowBackgroundWhite | 4.5 | 8.25 | 4.71 |
-| dialogTextLink on dialogLinkSelection/dialogBackground | 4.5 | 8.25 | 4.71 |
-| chat_messageLinkIn on chat_linkSelectBackground/chat_inBubble | 4.5 | 8.25 | 4.71 |
-| chat_messageLinkOut on chat_outLinkSelectBackground/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outSpokenWord on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_tagAdmin on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_tagCreator on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_tagAdmin on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_tagCreator on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| dialogCheckboxSquareUnchecked on dialogBackground | 3 | 5.55 | 5.60 |
-| dialogCheckboxSquareDisabled on dialogBackground | 3 | 5.55 | 5.60 |
-| dialogRoundCheckBox on dialogBackground | 3 | 4.97 | 3.67 |
-| dialogCheckboxSquareBackground on dialogBackground | 3 | 4.97 | 3.67 |
-| dialog_inlineProgress on dialog_inlineProgressBackground | 3 | 6.39 | 5.05 |
-| chat_lockIcon on actionBarDefault | 3 | 5.55 | 5.60 |
-| chat_muteIcon on actionBarDefault | 3 | 5.55 | 5.60 |
-| bot_loadingIcon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| pollCreateIcons on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chat_inlineResultIcon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| contextProgressOuter1 on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| contextProgressOuter4 on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| key_sheet_scrollUp on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| key_sheet_other on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| sessions_devicesImage on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| login_progressOuter on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| stickers_menu on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| share_icon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chat_TextSelectionCursor on chat_inBubble | 3 | 9.44 | 8.13 |
-| voipgroup_connectingProgress on voipgroup_listViewBackground | 3 | 4.97 | 4.97 |
-| voipgroup_scrollUp on voipgroup_listViewBackground | 3 | 5.55 | 5.55 |
-| groupcreate_sectionText on graySection | 4.5 | 10.87 | 7.34 |
-| windowBackgroundWhiteBlackText on iv_background | 4.5 | 15.48 | 17.88 |
-| windowBackgroundWhiteLinkText on iv_background | 4.5 | 9.90 | 5.43 |
-| iv_ab_progress on iv_background | 3 | 4.97 | 3.67 |
-| chat_inArticleCodeScrollbar on chat_inArticleCodeBackground | 3 | 5.55 | 5.60 |
-| chat_inArticleDetailsArrow on chat_inArticleCodeBackground | 3 | 5.55 | 5.60 |
-| chat_outArticleCodeScrollbar on chat_outArticleCodeBackground | 3 | 3.70 | 4.19 |
-| chat_outArticleDetailsArrow on chat_outArticleCodeBackground | 3 | 3.70 | 4.19 |
-| chat_messageTextIn on chat_inTableBackground | 4.5 | 15.48 | 17.88 |
-| chat_messageTextOut on chat_outTableBackground | 4.5 | 10.31 | 13.37 |
-| glass_defaultText on glass_targetMainTopPanel | 4.5 | 15.48 | 17.88 |
-| glass_defaultIcon on glass_targetMainTopPanel | 3 | 5.55 | 5.60 |
-| actionBarDefaultTitle on actionBarDefault | 4.5 | 15.48 | 17.88 |
-| actionBarDefaultSubtitle on actionBarDefault | 4.5 | 9.44 | 8.13 |
-| actionBarDefaultSearch on actionBarDefault | 4.5 | 15.48 | 17.88 |
-| actionBarDefaultSearchPlaceholder on actionBarDefault | 4.5 | 9.44 | 8.13 |
-| actionBarTabActiveText on actionBarDefault | 4.5 | 4.97 | 4.63 |
-| actionBarTabUnactiveText on actionBarDefault | 4.5 | 9.44 | 8.13 |
-| chat_status on actionBarDefault | 4.5 | 9.44 | 8.13 |
-| actionBarDefaultIcon on actionBarDefault | 3 | 5.55 | 5.60 |
-| actionBarTabLine on actionBarDefault | 3 | 4.97 | 3.67 |
-| actionBarDefaultArchivedTitle on actionBarDefaultArchived | 4.5 | 15.48 | 17.88 |
-| actionBarDefaultArchivedSearch on actionBarDefaultArchived | 4.5 | 15.48 | 17.88 |
-| actionBarDefaultSearchArchivedPlaceholder on actionBarDefaultArchived | 4.5 | 9.44 | 8.13 |
-| actionBarDefaultArchivedIcon on actionBarDefaultArchived | 3 | 5.55 | 5.60 |
-| actionBarDefaultSubmenuItem on actionBarDefaultSubmenuBackground | 4.5 | 15.48 | 17.88 |
-| actionBarDefaultSubmenuItemIcon on actionBarDefaultSubmenuBackground | 3 | 5.55 | 5.60 |
-| actionBarActionModeReactionText on actionBarActionModeReaction | 4.5 | 10.31 | 13.37 |
-| actionBarActionModeReactionDot on actionBarActionModeReaction | 3 | 3.31 | 3.46 |
-| actionBarActionModeDefaultIcon on actionBarActionModeDefault | 3 | 5.55 | 5.60 |
-| chats_name on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| chats_nameArchived on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| chats_secretName on windowBackgroundWhite | 4.5 | 10.21 | 6.79 |
-| chats_message on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_messageArchived on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_message_threeLines on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_draft on windowBackgroundWhite | 4.5 | 8.04 | 6.12 |
-| chats_nameMessage on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| chats_nameMessageArchived on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_nameMessage_threeLines on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| chats_nameMessageArchived_threeLines on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_attachMessage on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_actionMessage on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_date on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_date_bold on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chats_sentCheck on windowBackgroundWhite | 3 | 4.97 | 4.63 |
-| chats_sentReadCheck on windowBackgroundWhite | 3 | 4.97 | 4.63 |
-| chats_sentClock on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chats_pinnedIcon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chats_muteIcon on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chats_secretIcon on windowBackgroundWhite | 3 | 10.21 | 5.20 |
-| chats_verifiedBackground on windowBackgroundWhite | 3 | 4.97 | 4.63 |
-| chats_name on chats_tabletSelectedOverlay | 4.5 | 10.31 | 13.37 |
-| chats_nameArchived on chats_tabletSelectedOverlay | 4.5 | 10.31 | 13.37 |
-| chats_secretName on chats_tabletSelectedOverlay | 4.5 | 6.80 | 5.08 |
-| chats_message on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_messageArchived on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_message_threeLines on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_draft on chats_tabletSelectedOverlay | 4.5 | 5.35 | 4.58 |
-| chats_nameMessage on chats_tabletSelectedOverlay | 4.5 | 10.31 | 13.37 |
-| chats_nameMessageArchived on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_nameMessage_threeLines on chats_tabletSelectedOverlay | 4.5 | 10.31 | 13.37 |
-| chats_nameMessageArchived_threeLines on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_attachMessage on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_actionMessage on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_date on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_date_bold on chats_tabletSelectedOverlay | 4.5 | 6.29 | 6.08 |
-| chats_sentCheck on chats_tabletSelectedOverlay | 3 | 3.31 | 3.46 |
-| chats_sentReadCheck on chats_tabletSelectedOverlay | 3 | 3.31 | 3.46 |
-| chats_sentClock on chats_tabletSelectedOverlay | 3 | 3.70 | 4.19 |
-| chats_pinnedIcon on chats_tabletSelectedOverlay | 3 | 3.70 | 4.19 |
-| chats_muteIcon on chats_tabletSelectedOverlay | 3 | 3.70 | 4.19 |
-| chats_secretIcon on chats_tabletSelectedOverlay | 3 | 6.80 | 3.89 |
-| chats_verifiedBackground on chats_tabletSelectedOverlay | 3 | 3.31 | 3.46 |
-| chats_name on chats_pinnedOverlay | 4.5 | 14.11 | 16.99 |
-| chats_nameArchived on chats_pinnedOverlay | 4.5 | 14.11 | 16.99 |
-| chats_secretName on chats_pinnedOverlay | 4.5 | 9.31 | 6.45 |
-| chats_message on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_messageArchived on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_message_threeLines on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_draft on chats_pinnedOverlay | 4.5 | 7.33 | 5.82 |
-| chats_nameMessage on chats_pinnedOverlay | 4.5 | 14.11 | 16.99 |
-| chats_nameMessageArchived on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_nameMessage_threeLines on chats_pinnedOverlay | 4.5 | 14.11 | 16.99 |
-| chats_nameMessageArchived_threeLines on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_attachMessage on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_actionMessage on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_date on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_date_bold on chats_pinnedOverlay | 4.5 | 8.61 | 7.73 |
-| chats_sentCheck on chats_pinnedOverlay | 3 | 4.53 | 4.40 |
-| chats_sentReadCheck on chats_pinnedOverlay | 3 | 4.53 | 4.40 |
-| chats_sentClock on chats_pinnedOverlay | 3 | 5.06 | 5.32 |
-| chats_pinnedIcon on chats_pinnedOverlay | 3 | 5.06 | 5.32 |
-| chats_muteIcon on chats_pinnedOverlay | 3 | 5.06 | 5.32 |
-| chats_secretIcon on chats_pinnedOverlay | 3 | 9.31 | 4.94 |
-| chats_verifiedBackground on chats_pinnedOverlay | 3 | 4.53 | 4.40 |
-| chats_unreadCounterText on chats_unreadCounter | 4.5 | 4.63 | 4.63 |
-| chats_mentionIcon on chats_unreadCounter | 3 | 4.63 | 4.63 |
-| chats_unreadCounterText on topics_unreadCounter | 4.5 | 4.63 | 4.63 |
-| chats_mentionIcon on topics_unreadCounter | 3 | 4.63 | 4.63 |
-| chats_unreadCounterText on chats_tabUnreadActiveBackground | 4.5 | 4.63 | 4.63 |
-| chats_mentionIcon on chats_tabUnreadActiveBackground | 3 | 4.63 | 4.63 |
-| chats_unreadCounterText on chats_unreadCounterMuted | 4.5 | 5.52 | 5.60 |
-| chats_mentionIcon on chats_unreadCounterMuted | 3 | 5.52 | 5.60 |
-| chats_unreadCounterText on topics_unreadCounterMuted | 4.5 | 5.52 | 5.60 |
-| chats_mentionIcon on topics_unreadCounterMuted | 3 | 5.52 | 5.60 |
-| chats_unreadCounterText on chats_tabUnreadUnactiveBackground | 4.5 | 5.52 | 5.60 |
-| chats_mentionIcon on chats_tabUnreadUnactiveBackground | 3 | 5.52 | 5.60 |
-| chats_menuItemText on chats_menuBackground | 4.5 | 15.48 | 17.88 |
-| chats_menuItemIcon on chats_menuBackground | 3 | 5.55 | 5.60 |
-| chats_menuItemCheck on chats_menuBackground | 3 | 4.97 | 3.67 |
-| chats_menuName on chats_menuTopBackground | 4.5 | 15.48 | 17.88 |
-| chats_menuPhone on chats_menuTopBackground | 4.5 | 9.44 | 8.13 |
-| chats_menuName on chats_menuTopBackgroundCats | 4.5 | 15.48 | 17.88 |
-| chats_menuPhoneCats on chats_menuTopBackgroundCats | 4.5 | 9.44 | 8.13 |
-| avatar_text on avatar_backgroundSaved | 4.5 | 5.43 | 5.43 |
-| avatar_text on avatar_background2Saved | 4.5 | 5.43 | 5.43 |
-| avatar_text on avatar_backgroundArchived | 4.5 | 5.60 | 5.60 |
-| avatar_text on avatar_backgroundArchivedHidden | 4.5 | 5.60 | 5.60 |
-| avatar_text on avatar_backgroundRed | 4.5 | 4.70 | 4.70 |
-| avatar_text on avatar_backgroundOrange | 4.5 | 6.55 | 6.55 |
-| avatar_text on avatar_backgroundViolet | 4.5 | 6.61 | 6.61 |
-| avatar_text on avatar_backgroundGreen | 4.5 | 5.19 | 5.19 |
-| avatar_text on avatar_backgroundCyan | 4.5 | 4.83 | 4.83 |
-| avatar_text on avatar_backgroundBlue | 4.5 | 5.43 | 5.43 |
-| avatar_text on avatar_backgroundPink | 4.5 | 6.09 | 6.09 |
-| avatar_text on avatar_background2Red | 4.5 | 4.70 | 4.70 |
-| avatar_text on avatar_background2Orange | 4.5 | 6.55 | 6.55 |
-| avatar_text on avatar_background2Violet | 4.5 | 6.61 | 6.61 |
-| avatar_text on avatar_background2Green | 4.5 | 5.19 | 5.19 |
-| avatar_text on avatar_background2Cyan | 4.5 | 4.83 | 4.83 |
-| avatar_text on avatar_background2Blue | 4.5 | 5.43 | 5.43 |
-| avatar_text on avatar_background2Pink | 4.5 | 6.09 | 6.09 |
-| avatar_nameInMessageRed on chat_inBubble | 4.5 | 7.16 | 4.70 |
-| avatar_nameInMessageOrange on chat_inBubble | 4.5 | 9.43 | 6.55 |
-| avatar_nameInMessageViolet on chat_inBubble | 4.5 | 7.08 | 6.61 |
-| avatar_nameInMessageGreen on chat_inBubble | 4.5 | 11.73 | 5.19 |
-| avatar_nameInMessageCyan on chat_inBubble | 4.5 | 12.89 | 4.83 |
-| avatar_nameInMessageBlue on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| avatar_nameInMessagePink on chat_inBubble | 4.5 | 11.93 | 7.10 |
-| chat_serviceText on chat_serviceBackground | 4.5 | 9.44 | 8.13 |
-| chat_serviceLink on chat_serviceBackground | 4.5 | 9.90 | 5.43 |
-| chat_stickerNameText on chat_serviceBackground | 4.5 | 9.44 | 8.13 |
-| chat_stickerReplyNameText on chat_serviceBackground | 4.5 | 9.90 | 5.43 |
-| chat_stickerReplyMessageText on chat_serviceBackground | 4.5 | 15.48 | 17.88 |
-| chat_stickerViaBotNameText on chat_serviceBackground | 4.5 | 9.90 | 5.43 |
-| chat_botButtonText on chat_serviceBackground | 4.5 | 15.48 | 17.88 |
-| chat_serviceIcon on chat_serviceBackground | 3 | 5.55 | 5.60 |
-| chat_serviceText on chat_serviceBackgroundSelected | 4.5 | 8.61 | 7.73 |
-| chat_serviceLink on chat_serviceBackgroundSelected | 4.5 | 9.03 | 5.16 |
-| chat_serviceIcon on chat_serviceBackgroundSelected | 3 | 5.06 | 5.32 |
-| chat_serviceText on chat_wallpaper | 4.5 | 10.87 | 7.34 |
-| chat_secretChatStatusText on chat_wallpaper | 4.5 | 10.87 | 7.34 |
-| chat_messageTextIn on chat_selectedBackground | 4.5 | 10.31 | 13.37 |
-| chat_messageTextOut on chat_selectedBackground | 4.5 | 10.31 | 13.37 |
-| chat_messageTextIn on chat_textSelectBackground | 4.5 | 10.31 | 13.37 |
-| chat_messageTextIn on chat_inTextSelectionHighlight | 4.5 | 10.31 | 13.37 |
-| chat_messageTextOut on chat_outTextSelectionHighlight/chat_outBubble | 4.5 | 6.54 | 9.65 |
-| chat_messageTextIn on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_messageLinkIn on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inPreviewInstantText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inForwardedNameText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inPsaNameText on chat_inBubble | 4.5 | 10.21 | 5.20 |
-| chat_inViaBotNameText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inReplyNameText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inReplyMessageText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inReplyMediaMessageText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inReplyMediaMessageSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inSiteNameText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inContactNameText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inContactPhoneText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inContactPhoneSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inTimeText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inTimeSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inAudioPerfomerText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inAudioPerfomerSelectedText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inAudioTitleText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inAudioDurationText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inAudioDurationSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inFileNameText on chat_inBubble | 4.5 | 15.48 | 17.88 |
-| chat_inFileInfoText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inFileInfoSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inVenueInfoText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inVenueInfoSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_inReactionButtonText on chat_inBubble | 4.5 | 9.90 | 5.43 |
-| chat_inPollCorrectAnswer on chat_inBubble | 3 | 10.21 | 3.92 |
-| chat_inPollWrongAnswer on chat_inBubble | 3 | 8.04 | 4.66 |
-| chat_inDownCall on chat_inBubble | 3 | 10.21 | 3.92 |
-| chat_inQuote on chat_inBubble | 3 | 9.90 | 5.43 |
-| chat_inSentClock on chat_inBubble | 3 | 9.44 | 8.13 |
-| chat_inSentClockSelected on chat_inBubble | 3 | 9.44 | 8.13 |
-| chat_inViews on chat_inBubble | 3 | 9.44 | 8.13 |
-| chat_inViewsSelected on chat_inBubble | 3 | 9.44 | 8.13 |
-| chat_inMenu on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inMenuSelected on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inInstant on chat_inBubble | 3 | 9.90 | 5.43 |
-| chat_inInstantSelected on chat_inBubble | 3 | 9.90 | 5.43 |
-| chat_inReplyLine on chat_inBubble | 3 | 9.90 | 5.43 |
-| chat_inPreviewLine on chat_inBubble | 3 | 9.90 | 5.43 |
-| chat_inAudioSeekbar on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inAudioSeekbarSelected on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inAudioSeekbarFill on chat_inBubble | 3 | 4.97 | 3.67 |
-| chat_inVoiceSeekbar on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inVoiceSeekbarSelected on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_inVoiceSeekbarFill on chat_inBubble | 3 | 4.97 | 3.67 |
-| chat_inLoader on chat_inBubble | 3 | 4.97 | 3.67 |
-| chat_inLoaderSelected on chat_inBubble | 3 | 4.97 | 3.67 |
-| chat_inLoaderPhoto on chat_inBubble | 3 | 4.97 | 3.67 |
-| chat_inLocationIcon on chat_inBubble | 3 | 5.55 | 5.60 |
-| chat_adminText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_adminSelectedText on chat_inBubble | 4.5 | 9.44 | 8.13 |
-| chat_messageTextIn on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_messageLinkIn on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inPreviewInstantText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inForwardedNameText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inPsaNameText on chat_inBubbleSelected | 4.5 | 9.31 | 4.94 |
-| chat_inViaBotNameText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inReplyNameText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inReplyMessageText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inReplyMediaMessageText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inReplyMediaMessageSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inSiteNameText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inContactNameText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inContactPhoneText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inContactPhoneSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inTimeText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inTimeSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inAudioPerfomerText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inAudioPerfomerSelectedText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inAudioTitleText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inAudioDurationText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inAudioDurationSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inFileNameText on chat_inBubbleSelected | 4.5 | 14.11 | 16.99 |
-| chat_inFileInfoText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inFileInfoSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inVenueInfoText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inVenueInfoSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_inReactionButtonText on chat_inBubbleSelected | 4.5 | 9.03 | 5.16 |
-| chat_inPollCorrectAnswer on chat_inBubbleSelected | 3 | 9.31 | 3.73 |
-| chat_inPollWrongAnswer on chat_inBubbleSelected | 3 | 7.33 | 4.43 |
-| chat_inDownCall on chat_inBubbleSelected | 3 | 9.31 | 3.73 |
-| chat_inQuote on chat_inBubbleSelected | 3 | 9.03 | 5.16 |
-| chat_inSentClock on chat_inBubbleSelected | 3 | 8.61 | 7.73 |
-| chat_inSentClockSelected on chat_inBubbleSelected | 3 | 8.61 | 7.73 |
-| chat_inViews on chat_inBubbleSelected | 3 | 8.61 | 7.73 |
-| chat_inViewsSelected on chat_inBubbleSelected | 3 | 8.61 | 7.73 |
-| chat_inMenu on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inMenuSelected on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inInstant on chat_inBubbleSelected | 3 | 9.03 | 5.16 |
-| chat_inInstantSelected on chat_inBubbleSelected | 3 | 9.03 | 5.16 |
-| chat_inReplyLine on chat_inBubbleSelected | 3 | 9.03 | 5.16 |
-| chat_inPreviewLine on chat_inBubbleSelected | 3 | 9.03 | 5.16 |
-| chat_inAudioSeekbar on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inAudioSeekbarSelected on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inAudioSeekbarFill on chat_inBubbleSelected | 3 | 4.53 | 3.49 |
-| chat_inVoiceSeekbar on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inVoiceSeekbarSelected on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_inVoiceSeekbarFill on chat_inBubbleSelected | 3 | 4.53 | 3.49 |
-| chat_inLoader on chat_inBubbleSelected | 3 | 4.53 | 3.49 |
-| chat_inLoaderSelected on chat_inBubbleSelected | 3 | 4.53 | 3.49 |
-| chat_inLoaderPhoto on chat_inBubbleSelected | 3 | 4.53 | 3.49 |
-| chat_inLocationIcon on chat_inBubbleSelected | 3 | 5.06 | 5.32 |
-| chat_adminText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_adminSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 7.73 |
-| chat_messageTextIn on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_messageLinkIn on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inPreviewInstantText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inForwardedNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inPsaNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.41 | 4.81 |
-| chat_inViaBotNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inReplyNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inReplyMessageText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inReplyMediaMessageText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inReplyMediaMessageSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inSiteNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inContactNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inContactPhoneText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inContactPhoneSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inTimeText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inTimeSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inAudioPerfomerText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inAudioPerfomerSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inAudioTitleText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inAudioDurationText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inAudioDurationSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inFileNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 16.54 |
-| chat_inFileInfoText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inFileInfoSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inVenueInfoText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inVenueInfoSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_inReactionButtonText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 5.03 |
-| chat_inPollCorrectAnswer on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.41 | 3.63 |
-| chat_inPollWrongAnswer on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 7.41 | 4.32 |
-| chat_inDownCall on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.41 | 3.63 |
-| chat_inQuote on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 5.03 |
-| chat_inSentClock on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.53 |
-| chat_inSentClockSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.53 |
-| chat_inViews on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.53 |
-| chat_inViewsSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.53 |
-| chat_inMenu on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inMenuSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inInstant on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 5.03 |
-| chat_inInstantSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 5.03 |
-| chat_inReplyLine on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 5.03 |
-| chat_inPreviewLine on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 5.03 |
-| chat_inAudioSeekbar on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inAudioSeekbarSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inAudioSeekbarFill on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.40 |
-| chat_inVoiceSeekbar on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inVoiceSeekbarSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_inVoiceSeekbarFill on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.40 |
-| chat_inLoader on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.40 |
-| chat_inLoaderSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.40 |
-| chat_inLoaderPhoto on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.40 |
-| chat_inLocationIcon on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.18 |
-| chat_adminText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| chat_adminSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.53 |
-| code_keyword on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_operator on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_constant on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_string on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_number on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_comment on chat_inCodeBackground | 4.5 | 9.44 | 8.13 |
-| code_function on chat_inCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_keyword on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_operator on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_constant on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_string on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_number on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| code_comment on chat_inArticleCodeBackground | 4.5 | 9.44 | 8.13 |
-| code_function on chat_inArticleCodeBackground | 4.5 | 12.89 | 6.20 |
-| chat_inReactionButtonTextSelected on chat_inReactionButtonBackground | 4.5 | 4.63 | 4.63 |
-| chat_inContactIcon on chat_inContactBackground | 3 | 3.67 | 3.67 |
-| chat_inMediaIcon on chat_inLoader | 3 | 3.67 | 3.67 |
-| chat_inAudioProgress on chat_inLoader | 3 | 3.67 | 3.67 |
-| chat_inFileProgress on chat_inLoader | 3 | 3.67 | 3.67 |
-| chat_inMediaIconSelected on chat_inLoaderSelected | 3 | 3.67 | 3.67 |
-| chat_inAudioSelectedProgress on chat_inLoaderSelected | 3 | 3.67 | 3.67 |
-| chat_inFileProgressSelected on chat_inLoaderSelected | 3 | 3.67 | 3.67 |
-| chat_msgIvButtonDefaultInText on chat_msgIvButtonDefaultIn | 4.5 | 14.11 | 16.99 |
-| chat_msgIvButtonDefaultInText on chat_msgIvButtonDefaultInPressed | 4.5 | 10.31 | 13.37 |
-| chat_msgIvButtonDefaultInlineInText on chat_msgIvButtonDefaultInlineIn | 4.5 | 9.90 | 5.43 |
-| chat_msgIvButtonDefaultInlineInText on chat_msgIvButtonDefaultInlineInPressed | 4.5 | 9.03 | 5.16 |
-| chat_msgIvButtonPrimaryInText on chat_msgIvButtonPrimaryIn | 4.5 | 4.63 | 4.63 |
-| chat_msgIvButtonPrimaryInText on chat_msgIvButtonPrimaryInPressed | 4.5 | 5.29 | 5.29 |
-| chat_msgIvButtonDangerInText on chat_msgIvButtonDangerIn | 4.5 | 8.04 | 4.66 |
-| chat_msgIvButtonDangerInText on chat_msgIvButtonDangerInPressed | 4.5 | 8.04 | 4.66 |
-| chat_msgIvButtonSuccessInText on chat_msgIvButtonSuccessIn | 4.5 | 10.21 | 5.20 |
-| chat_msgIvButtonSuccessInText on chat_msgIvButtonSuccessInPressed | 4.5 | 9.31 | 4.94 |
-| chat_messageTextOut on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_messageLinkOut on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outPreviewInstantText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outForwardedNameText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outPsaNameText on chat_outBubble | 4.5 | 7.81 | 5.08 |
-| chat_outViaBotNameText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outReplyNameText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outReplyMessageText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outReplyMediaMessageText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outReplyMediaMessageSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outSiteNameText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outContactNameText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outContactPhoneText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outContactPhoneSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outAdminText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outAdminSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outTimeText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outTimeSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outAudioPerfomerText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outAudioPerfomerSelectedText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outAudioTitleText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outAudioDurationText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outAudioDurationSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outFileNameText on chat_outBubble | 4.5 | 10.31 | 13.37 |
-| chat_outFileInfoText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outFileInfoSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outVenueInfoText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outVenueInfoSelectedText on chat_outBubble | 4.5 | 6.29 | 6.08 |
-| chat_outReactionButtonText on chat_outBubble | 4.5 | 6.60 | 5.31 |
-| chat_outPollCorrectAnswer on chat_outBubble | 3 | 6.80 | 3.89 |
-| chat_outPollWrongAnswer on chat_outBubble | 3 | 5.35 | 3.49 |
-| chat_outUpCall on chat_outBubble | 3 | 6.80 | 3.89 |
-| chat_outQuote on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outSentCheck on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outSentCheckSelected on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outSentCheckRead on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outSentCheckReadSelected on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outSentClock on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outSentClockSelected on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outViews on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outViewsSelected on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_outMenu on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outMenuSelected on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outInstant on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outInstantSelected on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outReplyLine on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outReplyLine2 on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outPreviewLine on chat_outBubble | 3 | 6.60 | 5.31 |
-| chat_outAudioSeekbar on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outAudioSeekbarSelected on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outAudioSeekbarFill on chat_outBubble | 3 | 3.31 | 3.46 |
-| chat_outVoiceSeekbar on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outVoiceSeekbarSelected on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outVoiceSeekbarFill on chat_outBubble | 3 | 3.31 | 3.46 |
-| chat_outLoader on chat_outBubble | 3 | 3.31 | 3.46 |
-| chat_outLoaderSelected on chat_outBubble | 3 | 3.31 | 3.46 |
-| chat_outLocationIcon on chat_outBubble | 3 | 3.70 | 4.19 |
-| chat_outTextSelectionCursor on chat_outBubble | 3 | 6.29 | 6.08 |
-| chat_messageTextOut on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_messageLinkOut on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outPreviewInstantText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outForwardedNameText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outPsaNameText on chat_outBubbleSelected | 4.5 | 8.61 | 5.29 |
-| chat_outViaBotNameText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outReplyNameText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outReplyMessageText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outReplyMediaMessageText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outReplyMediaMessageSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outSiteNameText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outContactNameText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outContactPhoneText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outContactPhoneSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outAdminText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outAdminSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outTimeText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outTimeSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outAudioPerfomerText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outAudioPerfomerSelectedText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outAudioTitleText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outAudioDurationText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outAudioDurationSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outFileNameText on chat_outBubbleSelected | 4.5 | 11.36 | 13.93 |
-| chat_outFileInfoText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outFileInfoSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outVenueInfoText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outVenueInfoSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.34 |
-| chat_outReactionButtonText on chat_outBubbleSelected | 4.5 | 7.26 | 5.53 |
-| chat_outPollCorrectAnswer on chat_outBubbleSelected | 3 | 7.49 | 4.05 |
-| chat_outPollWrongAnswer on chat_outBubbleSelected | 3 | 5.90 | 3.64 |
-| chat_outUpCall on chat_outBubbleSelected | 3 | 7.49 | 4.05 |
-| chat_outQuote on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outSentCheck on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outSentCheckSelected on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outSentCheckRead on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outSentCheckReadSelected on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outSentClock on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outSentClockSelected on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outViews on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outViewsSelected on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_outMenu on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outMenuSelected on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outInstant on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outInstantSelected on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outReplyLine on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outReplyLine2 on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outPreviewLine on chat_outBubbleSelected | 3 | 7.26 | 5.53 |
-| chat_outAudioSeekbar on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outAudioSeekbarSelected on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outAudioSeekbarFill on chat_outBubbleSelected | 3 | 3.64 | 3.61 |
-| chat_outVoiceSeekbar on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outVoiceSeekbarSelected on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outVoiceSeekbarFill on chat_outBubbleSelected | 3 | 3.64 | 3.61 |
-| chat_outLoader on chat_outBubbleSelected | 3 | 3.64 | 3.61 |
-| chat_outLoaderSelected on chat_outBubbleSelected | 3 | 3.64 | 3.61 |
-| chat_outLocationIcon on chat_outBubbleSelected | 3 | 4.07 | 4.36 |
-| chat_outTextSelectionCursor on chat_outBubbleSelected | 3 | 6.93 | 6.34 |
-| chat_messageTextOut on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_messageLinkOut on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outPreviewInstantText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outForwardedNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outPsaNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 8.61 | 5.29 |
-| chat_outViaBotNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outReplyNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outReplyMessageText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outReplyMediaMessageText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outReplyMediaMessageSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outSiteNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outContactNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outContactPhoneText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outContactPhoneSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outAdminText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outAdminSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outTimeText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outTimeSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outAudioPerfomerText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outAudioPerfomerSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outAudioTitleText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outAudioDurationText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outAudioDurationSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outFileNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 13.93 |
-| chat_outFileInfoText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outFileInfoSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outVenueInfoText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outVenueInfoSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.34 |
-| chat_outReactionButtonText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 5.53 |
-| chat_outPollCorrectAnswer on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.49 | 4.05 |
-| chat_outPollWrongAnswer on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 5.90 | 3.64 |
-| chat_outUpCall on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.49 | 4.05 |
-| chat_outQuote on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outSentCheck on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outSentCheckSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outSentCheckRead on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outSentCheckReadSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outSentClock on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outSentClockSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outViews on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outViewsSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| chat_outMenu on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outMenuSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outInstant on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outInstantSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outReplyLine on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outReplyLine2 on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outPreviewLine on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 5.53 |
-| chat_outAudioSeekbar on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outAudioSeekbarSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outAudioSeekbarFill on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 3.61 |
-| chat_outVoiceSeekbar on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outVoiceSeekbarSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outVoiceSeekbarFill on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 3.61 |
-| chat_outLoader on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 3.61 |
-| chat_outLoaderSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 3.61 |
-| chat_outLocationIcon on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.36 |
-| chat_outTextSelectionCursor on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.34 |
-| code_keyword on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_operator on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_constant on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_string on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_number on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_comment on chat_outCodeBackground | 4.5 | 6.29 | 6.08 |
-| code_function on chat_outCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_keyword on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_operator on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_constant on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_string on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_number on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| code_comment on chat_outArticleCodeBackground | 4.5 | 6.29 | 6.08 |
-| code_function on chat_outArticleCodeBackground | 4.5 | 8.59 | 4.64 |
-| chat_outReactionButtonTextSelected on chat_outReactionButtonBackground | 4.5 | 4.63 | 4.63 |
-| chat_outContactIcon on chat_outContactBackground | 3 | 3.67 | 4.63 |
-| chat_outMediaIcon on chat_outLoader | 3 | 3.67 | 4.63 |
-| chat_outAudioProgress on chat_outLoader | 3 | 3.67 | 4.63 |
-| chat_outFileProgress on chat_outLoader | 3 | 3.67 | 4.63 |
-| chat_outMediaIconSelected on chat_outLoaderSelected | 3 | 3.67 | 4.63 |
-| chat_outAudioSelectedProgress on chat_outLoaderSelected | 3 | 3.67 | 4.63 |
-| chat_outFileProgressSelected on chat_outLoaderSelected | 3 | 3.67 | 4.63 |
-| chat_msgIvButtonDefaultOutText on chat_msgIvButtonDefaultOut | 4.5 | 14.11 | 16.99 |
-| chat_msgIvButtonDefaultOutText on chat_msgIvButtonDefaultOutPressed | 4.5 | 10.31 | 13.37 |
-| chat_msgIvButtonDefaultInlineOutText on chat_msgIvButtonDefaultInlineOut | 4.5 | 9.90 | 5.43 |
-| chat_msgIvButtonDefaultInlineOutText on chat_msgIvButtonDefaultInlineOutPressed | 4.5 | 9.03 | 5.16 |
-| chat_msgIvButtonPrimaryOutText on chat_msgIvButtonPrimaryOut | 4.5 | 4.63 | 4.63 |
-| chat_msgIvButtonPrimaryOutText on chat_msgIvButtonPrimaryOutPressed | 4.5 | 5.29 | 5.29 |
-| chat_msgIvButtonDangerOutText on chat_msgIvButtonDangerOut | 4.5 | 8.04 | 4.66 |
-| chat_msgIvButtonDangerOutText on chat_msgIvButtonDangerOutPressed | 4.5 | 8.04 | 4.66 |
-| chat_msgIvButtonSuccessOutText on chat_msgIvButtonSuccessOut | 4.5 | 10.21 | 5.20 |
-| chat_msgIvButtonSuccessOutText on chat_msgIvButtonSuccessOutPressed | 4.5 | 9.31 | 4.94 |
-| chat_compact_inTimeText on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_inAudioDuration on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_topicSeparatorText on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_pullingDownText on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_topicEmptyText on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_botButtonText on chat_compact_background | 4.5 | 15.48 | 17.88 |
-| chat_compact_replyText on chat_compact_background | 4.5 | 9.44 | 8.13 |
-| chat_compact_inWaveform on chat_compact_background | 3 | 4.97 | 3.67 |
-| chat_compact_inWaveformBackground on chat_compact_background | 3 | 5.55 | 5.60 |
-| chat_compact_sideButtonIcon on chat_compact_background | 3 | 5.55 | 5.60 |
-| chat_compact_inTranscribeButton on chat_compact_background | 3 | 4.97 | 3.67 |
-| chat_compact_outTimeText on chat_compact_outBackground | 4.5 | 6.29 | 6.08 |
-| chat_compact_outAccent on chat_compact_outBackground | 4.5 | 6.60 | 5.31 |
-| chat_compact_outSecondaryText on chat_compact_outBackground | 4.5 | 6.29 | 6.08 |
-| chat_compact_spokenWord on chat_compact_outBackground | 4.5 | 6.60 | 5.31 |
-| chat_compact_outCheck on chat_compact_outBackground | 3 | 6.29 | 6.08 |
-| chat_compact_outAccentLight on chat_compact_outBackground | 3 | 3.70 | 4.19 |
-| chat_compact_outAccentFill on chat_compact_outBackground | 3 | 3.31 | 3.46 |
-| chat_compact_outTranscribeButton on chat_compact_outBackground | 3 | 3.31 | 3.46 |
-| chat_compact_outReplyText on chat_compact_outReplyBackground | 4.5 | 6.60 | 5.31 |
-| chat_compact_outReplyLine on chat_compact_outReplyBackground | 3 | 6.60 | 5.31 |
-| chat_compact_actionText on chat_compact_actionBackground | 4.5 | 9.44 | 8.13 |
-| chat_compact_actionIcon on chat_compact_actionBackground | 3 | 5.55 | 5.60 |
-| chat_compact_reactionText on chat_compact_reactionBackground | 4.5 | 14.11 | 16.99 |
-| chat_compact_reactionTextSelected on chat_compact_reactionBackgroundSelected | 4.5 | 4.63 | 4.63 |
-| chat_reactionServiceButtonTextSelected on chat_reactionServiceButtonBackgroundSelected | 4.5 | 10.31 | 13.37 |
-| chat_messagePanelText on chat_messagePanelBackground | 4.5 | 15.48 | 17.88 |
-| chat_messagePanelHint on chat_messagePanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_replyPanelName on chat_messagePanelBackground | 4.5 | 9.90 | 5.43 |
-| chat_searchPanelText on chat_messagePanelBackground | 4.5 | 15.48 | 17.88 |
-| chat_fieldOverlayText on chat_messagePanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_recordTime on chat_messagePanelBackground | 4.5 | 15.48 | 17.88 |
-| chat_recordVoiceCancel on chat_messagePanelBackground | 4.5 | 4.97 | 4.63 |
-| chat_messagePanelCursor on chat_messagePanelBackground | 3 | 9.44 | 8.13 |
-| chat_messagePanelSend on chat_messagePanelBackground | 3 | 3.94 | 4.63 |
-| chat_messagePanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.60 |
-| chat_replyPanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.60 |
-| chat_replyPanelClose on chat_messagePanelBackground | 3 | 5.55 | 5.60 |
-| chat_searchPanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.60 |
-| chat_messagePanelVoiceDelete on chat_messagePanelBackground | 3 | 8.04 | 4.66 |
-| chat_messagePanelCancelInlineBot on chat_messagePanelBackground | 3 | 5.55 | 5.60 |
-| chat_topPanelTitle on chat_topPanelBackground | 4.5 | 9.90 | 5.43 |
-| chat_topPanelMessage on chat_topPanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_topPanelClose on chat_topPanelBackground | 3 | 5.55 | 5.60 |
-| chat_unreadMessagesStartText on chat_unreadMessagesStartBackground | 4.5 | 9.44 | 8.13 |
-| chat_unreadMessagesStartArrowIcon on chat_unreadMessagesStartBackground | 3 | 5.55 | 5.60 |
-| chat_emojiPanelTrendingTitle on chat_emojiPanelBackground | 4.5 | 15.48 | 17.88 |
-| chat_emojiPanelTrendingDescription on chat_emojiPanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_emojiPanelEmptyText on chat_emojiPanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_emojiPanelStickerSetName on chat_emojiPanelBackground | 4.5 | 9.44 | 8.13 |
-| chat_emojiPanelStickerSetNameHighlight on chat_emojiPanelBackground | 4.5 | 9.90 | 5.43 |
-| chat_emojiPanelIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.60 |
-| chat_emojiBottomPanelIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.60 |
-| chat_emojiPanelIconSelected on chat_emojiPanelBackground | 3 | 4.97 | 3.67 |
-| chat_emojiPanelBackspace on chat_emojiPanelBackground | 3 | 5.55 | 5.60 |
-| chat_emojiPanelStickerSetNameIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.60 |
-| chat_emojiSearchIcon on chat_emojiSearchBackground | 3 | 5.06 | 5.05 |
-| chat_recordedVoicePlayPause on chat_recordedVoiceBackground | 3 | 4.53 | 3.32 |
-| chat_recordedVoiceProgress on chat_recordedVoiceBackground | 3 | 4.53 | 3.32 |
-| chat_recordedVoiceProgressInner on chat_recordedVoiceBackground | 3 | 5.06 | 5.05 |
-| chat_recordedVoiceDot on chat_recordedVoiceBackground | 3 | 7.33 | 4.21 |
-| key_chat_messagePanelVoiceLock on key_chat_messagePanelVoiceLockBackground | 3 | 5.55 | 5.60 |
-| chat_messagePanelVoiceDuration on chat_messagePanelVoiceBackground | 4.5 | 4.63 | 4.63 |
-| chat_messagePanelVoicePressed on chat_messagePanelVoiceBackground | 3 | 4.63 | 4.63 |
-| chat_botKeyboardButtonText on chat_botKeyboardButtonBackground | 4.5 | 14.11 | 16.99 |
-| chat_botKeyboardButtonText on chat_botKeyboardButtonBackgroundPressed | 4.5 | 10.31 | 13.37 |
-| chat_mediaTimeText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 7.29 |
-| chat_mediaInfoText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 7.29 |
-| chat_secretTimeText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 7.29 |
-| chat_previewDurationText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 7.29 |
-| chat_previewGameText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 7.29 |
-| chat_mediaSentCheck on chat_mediaTimeBackground/White | 3 | 7.29 | 7.29 |
-| chat_mediaSentClock on chat_mediaTimeBackground/White | 3 | 7.29 | 7.29 |
-| chat_mediaViews on chat_mediaTimeBackground/White | 3 | 7.29 | 7.29 |
-| chat_mediaMenu on chat_mediaTimeBackground/White | 3 | 7.29 | 7.29 |
-| chat_mediaLoaderPhotoIcon on chat_mediaLoaderPhoto/White | 3 | 7.29 | 7.29 |
-| chat_mediaProgress on chat_mediaLoaderPhoto/White | 3 | 7.29 | 7.29 |
-| chat_mediaLoaderPhotoIconSelected on chat_mediaLoaderPhotoSelected/White | 3 | 10.72 | 10.72 |
-| chat_mediaProgress on chat_mediaLoaderPhotoSelected/White | 3 | 10.72 | 10.72 |
-| chat_gifSaveHintText on chat_gifSaveHintBackground/White | 4.5 | 11.19 | 11.19 |
-| undo_infoColor on undo_background/White | 4.5 | 12.49 | 12.49 |
-| undo_cancelColor on undo_background/White | 4.5 | 6.40 | 6.40 |
-| chat_mediaTimeText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 17.82 |
-| chat_mediaInfoText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 17.82 |
-| chat_secretTimeText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 17.82 |
-| chat_previewDurationText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 17.82 |
-| chat_previewGameText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 17.82 |
-| chat_mediaSentCheck on chat_mediaTimeBackground/Black | 3 | 17.82 | 17.82 |
-| chat_mediaSentClock on chat_mediaTimeBackground/Black | 3 | 17.82 | 17.82 |
-| chat_mediaViews on chat_mediaTimeBackground/Black | 3 | 17.82 | 17.82 |
-| chat_mediaMenu on chat_mediaTimeBackground/Black | 3 | 17.82 | 17.82 |
-| chat_mediaLoaderPhotoIcon on chat_mediaLoaderPhoto/Black | 3 | 17.82 | 17.82 |
-| chat_mediaProgress on chat_mediaLoaderPhoto/Black | 3 | 17.82 | 17.82 |
-| chat_mediaLoaderPhotoIconSelected on chat_mediaLoaderPhotoSelected/Black | 3 | 17.82 | 17.82 |
-| chat_mediaProgress on chat_mediaLoaderPhotoSelected/Black | 3 | 17.82 | 17.82 |
-| chat_gifSaveHintText on chat_gifSaveHintBackground/Black | 4.5 | 15.76 | 15.76 |
-| undo_infoColor on undo_background/Black | 4.5 | 15.75 | 15.75 |
-| undo_cancelColor on undo_background/Black | 4.5 | 8.07 | 8.07 |
-| voipgroup_nameText on voipgroup_listViewBackground | 4.5 | 15.48 | 15.48 |
-| voipgroup_listeningText on voipgroup_listViewBackground | 4.5 | 9.44 | 9.44 |
-| voipgroup_speakingText on voipgroup_listViewBackground | 4.5 | 10.21 | 10.21 |
-| voipgroup_lastSeenText on voipgroup_listViewBackground | 4.5 | 9.44 | 9.44 |
-| voipgroup_mutedByAdminIcon on voipgroup_listViewBackground | 3 | 8.04 | 8.04 |
-| voipgroup_mutedIcon on voipgroup_listViewBackground | 3 | 5.55 | 5.55 |
-| voipgroup_actionBarItems on voipgroup_actionBar | 3 | 17.82 | 17.82 |
-| voipgroup_nameText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 15.48 | 15.48 |
-| voipgroup_listeningText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 9.44 | 9.44 |
-| voipgroup_speakingText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 10.21 | 10.21 |
-| voipgroup_lastSeenTextUnscrolled on voipgroup_listViewBackgroundUnscrolled | 4.5 | 9.44 | 9.44 |
-| voipgroup_mutedByAdminIcon on voipgroup_listViewBackgroundUnscrolled | 3 | 8.04 | 8.04 |
-| voipgroup_mutedIconUnscrolled on voipgroup_listViewBackgroundUnscrolled | 3 | 5.55 | 5.55 |
-| voipgroup_actionBarItems on voipgroup_actionBarUnscrolled | 3 | 17.82 | 17.82 |
-| voipgroup_leaveCallMenu on voipgroup_dialogBackground | 4.5 | 8.04 | 8.04 |
-| voipgroup_checkMenu on voipgroup_dialogBackground | 3 | 4.97 | 4.97 |
-| voipgroup_windowBackgroundWhiteInputField on voipgroup_dialogBackground | 3 | 5.55 | 5.55 |
-| voipgroup_windowBackgroundWhiteInputFieldActivated on voipgroup_dialogBackground | 3 | 9.44 | 9.44 |
-| voipgroup_searchText on voipgroup_searchBackground | 4.5 | 14.11 | 14.11 |
-| voipgroup_searchPlaceholder on voipgroup_searchBackground | 4.5 | 8.61 | 8.61 |
-| returnToCallText on returnToCallBackground | 4.5 | 15.48 | 15.48 |
-| returnToCallText on returnToCallMutedBackground | 4.5 | 14.11 | 14.11 |
-| profile_title on avatar_backgroundActionBarBlue | 4.5 | 15.48 | 17.88 |
-| profile_status on avatar_backgroundActionBarBlue | 4.5 | 9.44 | 8.13 |
-| avatar_subtitleInProfileBlue on avatar_backgroundActionBarBlue | 4.5 | 9.44 | 8.13 |
-| avatar_actionBarIconBlue on avatar_backgroundActionBarBlue | 3 | 5.55 | 5.60 |
-| inappPlayerTitle on inappPlayerBackground | 4.5 | 15.48 | 17.88 |
-| inappPlayerPerformer on inappPlayerBackground | 4.5 | 9.44 | 8.13 |
-| inappPlayerPlayPause on inappPlayerBackground | 3 | 4.97 | 3.67 |
-| inappPlayerClose on inappPlayerBackground | 3 | 5.55 | 5.60 |
-| player_actionBarTitle on player_background | 4.5 | 15.48 | 17.88 |
-| player_actionBarSubtitle on player_background | 4.5 | 9.44 | 8.13 |
-| player_time on player_background | 4.5 | 9.44 | 8.13 |
-| player_button on player_background | 3 | 5.55 | 5.60 |
-| player_buttonActive on player_background | 3 | 4.97 | 3.67 |
-| player_actionBarItems on player_background | 3 | 5.55 | 5.60 |
-| player_progress on player_background | 3 | 4.97 | 3.67 |
-| player_progressBackground on player_background | 3 | 5.55 | 5.60 |
-| profile_tabText on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| profile_tabSelectedText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| location_sendLocationText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| location_sendLiveLocationText on windowBackgroundWhite | 4.5 | 10.21 | 5.20 |
-| groupcreate_hintText on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| picker_enabledButton on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| picker_disabledButton on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| featuredStickers_removeButtonText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| statisticChartSignature on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| statisticChartSignatureAlpha on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| statisticChartBackZoomColor on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| chat_attachContactText on windowBackgroundWhite | 4.5 | 9.90 | 5.43 |
-| chat_attachPermissionText on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| chat_attachActiveTab on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| chat_attachUnactiveTab on windowBackgroundWhite | 4.5 | 9.44 | 8.13 |
-| chat_addContact on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| chat_botSwitchToInlineText on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| telegram_color_text on windowBackgroundWhite | 4.5 | 4.97 | 4.63 |
-| telegram_color_dialogsLogo on windowBackgroundWhite | 4.5 | 15.48 | 17.88 |
-| calls_callReceivedGreenIcon on windowBackgroundWhite | 3 | 10.21 | 3.92 |
-| calls_callReceivedRedIcon on windowBackgroundWhite | 3 | 8.04 | 4.66 |
-| profile_creatorIcon on windowBackgroundWhite | 3 | 11.05 | 3.66 |
-| profile_tabSelectedLine on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| featuredStickers_addedIcon on windowBackgroundWhite | 3 | 10.21 | 3.92 |
-| location_liveLocationProgress on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| sharedMedia_startStopLoadIcon on windowBackgroundWhite | 3 | 4.97 | 3.67 |
-| chat_attachPermissionMark on windowBackgroundWhite | 3 | 8.04 | 4.66 |
-| chat_attachPermissionImage on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| chat_attachEmptyImage on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| groupcreate_cursor on windowBackgroundWhite | 3 | 9.44 | 8.13 |
-| statisticChartChevronColor on windowBackgroundWhite | 3 | 5.55 | 5.60 |
-| statisticChartLine_blue on windowBackgroundWhite | 3 | 9.90 | 5.43 |
-| statisticChartLine_green on windowBackgroundWhite | 3 | 11.73 | 5.19 |
-| statisticChartLine_red on windowBackgroundWhite | 3 | 7.16 | 4.70 |
-| statisticChartLine_golden on windowBackgroundWhite | 3 | 12.89 | 4.88 |
-| statisticChartLine_lightblue on windowBackgroundWhite | 3 | 11.93 | 7.10 |
-| statisticChartLine_lightgreen on windowBackgroundWhite | 3 | 11.73 | 5.19 |
-| statisticChartLine_orange on windowBackgroundWhite | 3 | 9.43 | 6.55 |
-| statisticChartLine_indigo on windowBackgroundWhite | 3 | 11.93 | 7.10 |
-| statisticChartLine_purple on windowBackgroundWhite | 3 | 7.08 | 6.61 |
-| statisticChartLine_cyan on windowBackgroundWhite | 3 | 12.89 | 4.83 |
-| glass_tabSelectedText on glass_targetMainTabs | 4.5 | 4.97 | 4.63 |
-| glass_tabUnselected on glass_targetMainTabs | 4.5 | 9.44 | 8.13 |
-| glass_defaultText on glass_targetMainTabs | 4.5 | 15.48 | 17.88 |
-| glass_defaultIcon on glass_targetMainTabs | 3 | 5.55 | 5.60 |
-| glass_tabSelected on glass_targetMainTabs | 3 | 4.97 | 3.67 |
-| sharedMedia_linkPlaceholderText on sharedMedia_linkPlaceholder | 4.5 | 8.61 | 7.34 |
-| share_linkText on share_linkBackground | 4.5 | 14.11 | 16.14 |
-| groupcreate_spanText on groupcreate_spanBackground | 4.5 | 10.31 | 13.37 |
-| groupcreate_spanDelete on groupcreate_spanBackground | 3 | 3.70 | 4.19 |
-| files_iconText on files_folderIconBackground | 4.5 | 5.43 | 5.43 |
-| files_folderIcon on files_folderIconBackground | 3 | 5.43 | 5.43 |
-| chats_archiveText on chats_archiveBackground | 4.5 | 4.63 | 4.63 |
-| chats_archiveIcon on chats_archiveBackground | 3 | 4.63 | 4.63 |
-| chats_archiveText on chats_archivePinBackground | 4.5 | 5.60 | 5.60 |
-| chats_archiveIcon on chats_archivePinBackground | 3 | 5.60 | 5.60 |
-| chats_archiveText on chats_archivePullDownBackground | 4.5 | 5.60 | 5.60 |
-| chats_archiveIcon on chats_archivePullDownBackground | 3 | 5.60 | 5.60 |
-| chats_archiveText on chats_archivePullDownBackgroundActive | 4.5 | 4.63 | 4.63 |
-| chats_archiveIcon on chats_archivePullDownBackgroundActive | 3 | 4.63 | 4.63 |
-| featuredStickers_buttonText on featuredStickers_addButton | 4.5 | 4.63 | 4.63 |
-| featuredStickers_buttonProgress on featuredStickers_addButton | 3 | 4.63 | 4.63 |
-| featuredStickers_buttonText on featuredStickers_addButtonPressed | 4.5 | 5.29 | 5.29 |
-| featuredStickers_buttonProgress on featuredStickers_addButtonPressed | 3 | 5.29 | 5.29 |
-| featuredStickers_buttonText on featuredStickers_addButton2 | 4.5 | 4.63 | 4.63 |
-| featuredStickers_buttonProgress on featuredStickers_addButton2 | 3 | 4.63 | 4.63 |
-| passport_authorizeText on passport_authorizeBackground | 4.5 | 4.63 | 4.63 |
-| passport_authorizeText on passport_authorizeBackgroundSelected | 4.5 | 5.29 | 5.29 |
-| chat_attachIcon on chat_attachGalleryBackground | 3 | 6.61 | 6.61 |
-| chat_attachIcon on chat_attachAudioBackground | 3 | 4.70 | 4.70 |
-| chat_attachIcon on chat_attachContactBackground | 3 | 5.43 | 5.43 |
-| chat_attachIcon on chat_attachLocationBackground | 3 | 5.19 | 5.19 |
-| chat_attachIcon on chat_attachPollBackground | 3 | 6.55 | 6.55 |
-| fastScrollText on fastScrollActive | 4.5 | 4.63 | 4.63 |
-| contacts_inviteText on contacts_inviteBackground | 4.5 | 4.63 | 4.63 |
-| windowBackgroundCheckText on windowBackgroundChecked | 4.5 | 4.63 | 4.63 |
-| buttonNeutralText on buttonNeutral | 4.5 | 14.11 | 16.99 |
-| picker_badgeText on picker_badge | 4.5 | 4.63 | 4.63 |
-| chat_goDownButtonCounter on chat_goDownButtonCounterBackground | 4.5 | 4.63 | 4.63 |
-| White on botKeyboard_button_primary | 4.5 | 4.63 | 4.63 |
-| White on botKeyboard_button_danger | 4.5 | 4.66 | 4.66 |
-| White on botKeyboard_button_success | 4.5 | 5.19 | 5.19 |
-| dialogFloatingIcon on dialogFloatingButton | 3 | 4.63 | 4.63 |
-| dialogFloatingIcon on dialogFloatingButtonPressed | 3 | 5.29 | 5.29 |
-| dialogCheckboxSquareCheck on dialogCheckboxSquareBackground | 3 | 3.67 | 3.67 |
-| dialogRoundCheckBoxCheck on dialogRoundCheckBox | 3 | 3.67 | 3.67 |
-| checkboxSquareCheck on checkboxSquareBackground | 3 | 3.67 | 3.67 |
-| checkboxCheck on checkbox | 3 | 3.67 | 3.67 |
-| switchTrackBlueThumb on switchTrackBlue | 3 | 3.28 | 5.60 |
-| switchTrackBlueThumbChecked on switchTrackBlueChecked | 3 | 3.67 | 3.67 |
-| chats_actionIcon on chats_actionBackground | 3 | 4.63 | 4.63 |
-| chats_actionIcon on chats_actionPressedBackground | 3 | 5.29 | 5.29 |
-| chats_sentErrorIcon on chats_sentError | 3 | 4.66 | 4.66 |
-| chat_sentErrorIcon on chat_sentError | 3 | 4.66 | 4.66 |
-| chats_verifiedCheck on chats_verifiedBackground | 3 | 3.67 | 4.63 |
-| profile_verifiedCheck on profile_verifiedBackground | 3 | 3.67 | 3.67 |
-| profile_actionIcon on profile_actionBackground | 3 | 5.55 | 5.60 |
-| profile_actionIcon on profile_actionPressedBackground | 3 | 5.06 | 5.32 |
-| chat_attachCheckBoxCheck on chat_attachCheckBoxBackground | 3 | 3.67 | 3.67 |
-| White on chat_messagePanelSend | 3 | 4.63 | 4.63 |
-| chat_compact_outAccentIcon on chat_compact_outAccentFill | 3 | 3.67 | 4.63 |
-| location_sendLocationIcon on location_sendLocationBackground | 3 | 4.63 | 4.63 |
-| location_sendLiveLocationIcon on location_sendLiveLocationBackground | 3 | 5.19 | 5.19 |
-| location_actionIcon on location_actionBackground | 3 | 5.55 | 5.60 |
-| location_actionActiveIcon on location_actionBackground | 3 | 4.97 | 3.67 |
-| location_actionIcon on location_actionPressedBackground | 3 | 5.06 | 5.32 |
-| location_actionActiveIcon on location_actionPressedBackground | 3 | 4.53 | 3.49 |
+| Pair | Minimum | Nótt | Rökkr | Dagr |
+| --- | ---: | ---: | ---: | ---: |
+| dialogTextBlack on dialogBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| dialogTextLink on dialogBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| dialogTextBlue on dialogBackground | 4.5 | 4.97 | 6.75 | 4.63 |
+| dialogTextBlue2 on dialogBackground | 4.5 | 4.97 | 6.75 | 4.63 |
+| dialogTextBlue4 on dialogBackground | 4.5 | 4.97 | 6.75 | 4.63 |
+| dialogTextGray on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogTextGray2 on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogTextGray3 on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogTextGray4 on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogTextHint on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogButton on dialogBackground | 4.5 | 4.97 | 6.75 | 4.63 |
+| dialogEmptyText on dialogBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogIcon on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialogInputField on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialogInputFieldActivated on dialogBackground | 3 | 9.44 | 8.71 | 8.13 |
+| dialogRadioBackground on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialogRadioBackgroundChecked on dialogBackground | 3 | 4.97 | 4.23 | 3.67 |
+| dialogLineProgress on dialogBackground | 3 | 4.97 | 4.23 | 3.67 |
+| dialogEmptyImage on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialog_liveLocationProgress on dialogBackground | 3 | 4.97 | 4.23 | 3.67 |
+| dialogSearchText on dialogSearchBackground | 4.5 | 14.11 | 12.37 | 16.14 |
+| dialogSearchHint on dialogSearchBackground | 4.5 | 8.61 | 8.06 | 7.34 |
+| dialogSearchIcon on dialogSearchBackground | 3 | 5.06 | 5.15 | 5.05 |
+| dialogGiftsTabText on dialogGiftsBackground | 4.5 | 10.87 | 9.97 | 7.34 |
+| windowBackgroundWhiteBlueText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText2 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText3 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText4 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText5 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText6 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueText7 on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteBlueButton on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteGreenText on windowBackgroundWhite | 4.5 | 10.21 | 8.69 | 5.20 |
+| windowBackgroundWhiteGreenText2 on windowBackgroundWhite | 4.5 | 10.21 | 8.69 | 5.20 |
+| windowBackgroundWhiteGrayText on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText2 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText3 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText4 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText5 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText6 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText7 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteGrayText8 on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteBlackText on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| windowBackgroundWhiteHintText on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| windowBackgroundWhiteValueText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| windowBackgroundWhiteLinkText on windowBackgroundWhite | 4.5 | 9.90 | 8.43 | 5.43 |
+| windowBackgroundWhiteBlueHeader on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| text_RedRegular on windowBackgroundWhite | 4.5 | 8.04 | 6.84 | 4.66 |
+| text_RedBold on windowBackgroundWhite | 4.5 | 8.04 | 6.84 | 4.66 |
+| windowBackgroundWhiteGrayIcon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| windowBackgroundWhiteBlueIcon on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| windowBackgroundWhiteInputField on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| windowBackgroundWhiteInputFieldActivated on windowBackgroundWhite | 3 | 9.44 | 8.71 | 8.13 |
+| radioBackground on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| radioBackgroundChecked on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| switchTrack on windowBackgroundWhite | 3 | 5.55 | 3.32 | 5.60 |
+| switchTrackChecked on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| switch2Track on windowBackgroundWhite | 3 | 5.55 | 3.32 | 5.60 |
+| switch2TrackChecked on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| checkbox on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| checkboxSquareBackground on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| checkboxSquareUnchecked on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| progressCircle on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| windowBackgroundWhiteGrayText on windowBackgroundGray | 4.5 | 10.87 | 9.97 | 7.34 |
+| windowBackgroundWhiteBlackText on windowBackgroundGray | 4.5 | 17.82 | 15.30 | 16.14 |
+| emptyListPlaceholder on windowBackgroundGray | 4.5 | 10.87 | 9.97 | 7.34 |
+| key_graySectionText on graySection | 4.5 | 10.87 | 9.97 | 7.34 |
+| windowBackgroundWhiteBlackText on listSelectorSDK21/windowBackgroundWhite | 4.5 | 13.48 | 11.38 | 15.84 |
+| windowBackgroundWhiteGrayText on listSelectorSDK21/windowBackgroundWhite | 4.5 | 8.22 | 7.41 | 7.21 |
+| windowBackgroundWhiteBlackText on windowBackgroundWhiteLinkSelection/windowBackgroundWhite | 4.5 | 12.89 | 11.04 | 15.49 |
+| windowBackgroundWhiteLinkText on windowBackgroundWhiteLinkSelection/windowBackgroundWhite | 4.5 | 8.25 | 6.95 | 4.71 |
+| dialogTextLink on dialogLinkSelection/dialogBackground | 4.5 | 8.25 | 6.95 | 4.71 |
+| chat_messageLinkIn on chat_linkSelectBackground/chat_inBubble | 4.5 | 8.25 | 6.95 | 4.71 |
+| chat_messageLinkOut on chat_outLinkSelectBackground/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outSpokenWord on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_tagAdmin on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_tagCreator on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_tagAdmin on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_tagCreator on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| dialogCheckboxSquareUnchecked on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialogCheckboxSquareDisabled on dialogBackground | 3 | 5.55 | 5.57 | 5.60 |
+| dialogRoundCheckBox on dialogBackground | 3 | 4.97 | 4.23 | 3.67 |
+| dialogCheckboxSquareBackground on dialogBackground | 3 | 4.97 | 4.23 | 3.67 |
+| dialog_inlineProgress on dialog_inlineProgressBackground | 3 | 6.39 | 6.37 | 5.05 |
+| chat_lockIcon on actionBarDefault | 3 | 5.55 | 5.57 | 5.60 |
+| chat_muteIcon on actionBarDefault | 3 | 5.55 | 5.57 | 5.60 |
+| bot_loadingIcon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| pollCreateIcons on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inlineResultIcon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| contextProgressOuter1 on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| contextProgressOuter4 on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| key_sheet_scrollUp on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| key_sheet_other on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| sessions_devicesImage on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| login_progressOuter on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| stickers_menu on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| share_icon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chat_TextSelectionCursor on chat_inBubble | 3 | 9.44 | 8.71 | 8.13 |
+| voipgroup_connectingProgress on voipgroup_listViewBackground | 3 | 4.97 | 4.23 | 4.97 |
+| voipgroup_scrollUp on voipgroup_listViewBackground | 3 | 5.55 | 5.57 | 5.55 |
+| groupcreate_sectionText on graySection | 4.5 | 10.87 | 9.97 | 7.34 |
+| windowBackgroundWhiteBlackText on iv_background | 4.5 | 15.48 | 13.38 | 17.88 |
+| windowBackgroundWhiteLinkText on iv_background | 4.5 | 9.90 | 8.43 | 5.43 |
+| iv_ab_progress on iv_background | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inArticleCodeScrollbar on chat_inArticleCodeBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inArticleDetailsArrow on chat_inArticleCodeBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_outArticleCodeScrollbar on chat_outArticleCodeBackground | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outArticleDetailsArrow on chat_outArticleCodeBackground | 3 | 3.70 | 3.70 | 4.19 |
+| chat_messageTextIn on chat_inTableBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_messageTextOut on chat_outTableBackground | 4.5 | 10.31 | 8.89 | 13.37 |
+| glass_defaultText on glass_targetMainTopPanel | 4.5 | 15.48 | 13.38 | 17.88 |
+| glass_defaultIcon on glass_targetMainTopPanel | 3 | 5.55 | 5.57 | 5.60 |
+| actionBarDefaultTitle on actionBarDefault | 4.5 | 15.48 | 13.38 | 17.88 |
+| actionBarDefaultSubtitle on actionBarDefault | 4.5 | 9.44 | 8.71 | 8.13 |
+| actionBarDefaultSearch on actionBarDefault | 4.5 | 15.48 | 13.38 | 17.88 |
+| actionBarDefaultSearchPlaceholder on actionBarDefault | 4.5 | 9.44 | 8.71 | 8.13 |
+| actionBarTabActiveText on actionBarDefault | 4.5 | 4.97 | 6.75 | 4.63 |
+| actionBarTabUnactiveText on actionBarDefault | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_status on actionBarDefault | 4.5 | 9.44 | 8.71 | 8.13 |
+| actionBarDefaultIcon on actionBarDefault | 3 | 5.55 | 5.57 | 5.60 |
+| actionBarTabLine on actionBarDefault | 3 | 4.97 | 4.23 | 3.67 |
+| actionBarDefaultArchivedTitle on actionBarDefaultArchived | 4.5 | 15.48 | 13.38 | 17.88 |
+| actionBarDefaultArchivedSearch on actionBarDefaultArchived | 4.5 | 15.48 | 13.38 | 17.88 |
+| actionBarDefaultSearchArchivedPlaceholder on actionBarDefaultArchived | 4.5 | 9.44 | 8.71 | 8.13 |
+| actionBarDefaultArchivedIcon on actionBarDefaultArchived | 3 | 5.55 | 5.57 | 5.60 |
+| actionBarDefaultSubmenuItem on actionBarDefaultSubmenuBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| actionBarDefaultSubmenuItemIcon on actionBarDefaultSubmenuBackground | 3 | 5.55 | 5.57 | 5.60 |
+| actionBarActionModeReactionText on actionBarActionModeReaction | 4.5 | 10.31 | 8.89 | 13.37 |
+| actionBarActionModeReactionDot on actionBarActionModeReaction | 3 | 3.31 | 4.49 | 3.46 |
+| actionBarActionModeDefaultIcon on actionBarActionModeDefault | 3 | 5.55 | 5.57 | 5.60 |
+| chats_name on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_nameArchived on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_secretName on windowBackgroundWhite | 4.5 | 10.21 | 8.69 | 6.79 |
+| chats_message on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_messageArchived on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_message_threeLines on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_draft on windowBackgroundWhite | 4.5 | 8.04 | 6.84 | 6.12 |
+| chats_nameMessage on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_nameMessageArchived on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_nameMessage_threeLines on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_nameMessageArchived_threeLines on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_attachMessage on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_actionMessage on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_date on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_date_bold on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_sentCheck on windowBackgroundWhite | 3 | 4.97 | 6.75 | 4.63 |
+| chats_sentReadCheck on windowBackgroundWhite | 3 | 4.97 | 6.75 | 4.63 |
+| chats_sentClock on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chats_pinnedIcon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chats_muteIcon on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chats_secretIcon on windowBackgroundWhite | 3 | 10.21 | 8.69 | 5.20 |
+| chats_verifiedBackground on windowBackgroundWhite | 3 | 4.97 | 6.75 | 4.63 |
+| chats_name on chats_tabletSelectedOverlay | 4.5 | 10.31 | 8.89 | 13.37 |
+| chats_nameArchived on chats_tabletSelectedOverlay | 4.5 | 10.31 | 8.89 | 13.37 |
+| chats_secretName on chats_tabletSelectedOverlay | 4.5 | 6.80 | 5.77 | 5.08 |
+| chats_message on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_messageArchived on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_message_threeLines on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_draft on chats_tabletSelectedOverlay | 4.5 | 5.35 | 4.55 | 4.58 |
+| chats_nameMessage on chats_tabletSelectedOverlay | 4.5 | 10.31 | 8.89 | 13.37 |
+| chats_nameMessageArchived on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_nameMessage_threeLines on chats_tabletSelectedOverlay | 4.5 | 10.31 | 8.89 | 13.37 |
+| chats_nameMessageArchived_threeLines on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_attachMessage on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_actionMessage on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_date on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_date_bold on chats_tabletSelectedOverlay | 4.5 | 6.29 | 5.79 | 6.08 |
+| chats_sentCheck on chats_tabletSelectedOverlay | 3 | 3.31 | 4.49 | 3.46 |
+| chats_sentReadCheck on chats_tabletSelectedOverlay | 3 | 3.31 | 4.49 | 3.46 |
+| chats_sentClock on chats_tabletSelectedOverlay | 3 | 3.70 | 3.70 | 4.19 |
+| chats_pinnedIcon on chats_tabletSelectedOverlay | 3 | 3.70 | 3.70 | 4.19 |
+| chats_muteIcon on chats_tabletSelectedOverlay | 3 | 3.70 | 3.70 | 4.19 |
+| chats_secretIcon on chats_tabletSelectedOverlay | 3 | 6.80 | 5.77 | 3.89 |
+| chats_verifiedBackground on chats_tabletSelectedOverlay | 3 | 3.31 | 4.49 | 3.46 |
+| chats_name on chats_pinnedOverlay | 4.5 | 14.11 | 12.37 | 16.99 |
+| chats_nameArchived on chats_pinnedOverlay | 4.5 | 14.11 | 12.37 | 16.99 |
+| chats_secretName on chats_pinnedOverlay | 4.5 | 9.31 | 8.03 | 6.45 |
+| chats_message on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_messageArchived on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_message_threeLines on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_draft on chats_pinnedOverlay | 4.5 | 7.33 | 6.33 | 5.82 |
+| chats_nameMessage on chats_pinnedOverlay | 4.5 | 14.11 | 12.37 | 16.99 |
+| chats_nameMessageArchived on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_nameMessage_threeLines on chats_pinnedOverlay | 4.5 | 14.11 | 12.37 | 16.99 |
+| chats_nameMessageArchived_threeLines on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_attachMessage on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_actionMessage on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_date on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_date_bold on chats_pinnedOverlay | 4.5 | 8.61 | 8.06 | 7.73 |
+| chats_sentCheck on chats_pinnedOverlay | 3 | 4.53 | 6.25 | 4.40 |
+| chats_sentReadCheck on chats_pinnedOverlay | 3 | 4.53 | 6.25 | 4.40 |
+| chats_sentClock on chats_pinnedOverlay | 3 | 5.06 | 5.15 | 5.32 |
+| chats_pinnedIcon on chats_pinnedOverlay | 3 | 5.06 | 5.15 | 5.32 |
+| chats_muteIcon on chats_pinnedOverlay | 3 | 5.06 | 5.15 | 5.32 |
+| chats_secretIcon on chats_pinnedOverlay | 3 | 9.31 | 8.03 | 4.94 |
+| chats_verifiedBackground on chats_pinnedOverlay | 3 | 4.53 | 6.25 | 4.40 |
+| chats_unreadCounterText on chats_unreadCounter | 4.5 | 4.63 | 4.63 | 4.63 |
+| chats_mentionIcon on chats_unreadCounter | 3 | 4.63 | 4.63 | 4.63 |
+| chats_unreadCounterText on topics_unreadCounter | 4.5 | 4.63 | 4.63 | 4.63 |
+| chats_mentionIcon on topics_unreadCounter | 3 | 4.63 | 4.63 | 4.63 |
+| chats_unreadCounterText on chats_tabUnreadActiveBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| chats_mentionIcon on chats_tabUnreadActiveBackground | 3 | 4.63 | 4.63 | 4.63 |
+| chats_unreadCounterText on chats_unreadCounterMuted | 4.5 | 5.52 | 4.67 | 5.60 |
+| chats_mentionIcon on chats_unreadCounterMuted | 3 | 5.52 | 4.67 | 5.60 |
+| chats_unreadCounterText on topics_unreadCounterMuted | 4.5 | 5.52 | 4.67 | 5.60 |
+| chats_mentionIcon on topics_unreadCounterMuted | 3 | 5.52 | 4.67 | 5.60 |
+| chats_unreadCounterText on chats_tabUnreadUnactiveBackground | 4.5 | 5.52 | 4.67 | 5.60 |
+| chats_mentionIcon on chats_tabUnreadUnactiveBackground | 3 | 5.52 | 4.67 | 5.60 |
+| chats_menuItemText on chats_menuBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_menuItemIcon on chats_menuBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chats_menuItemCheck on chats_menuBackground | 3 | 4.97 | 4.23 | 3.67 |
+| chats_menuName on chats_menuTopBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_menuPhone on chats_menuTopBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chats_menuName on chats_menuTopBackgroundCats | 4.5 | 15.48 | 13.38 | 17.88 |
+| chats_menuPhoneCats on chats_menuTopBackgroundCats | 4.5 | 9.44 | 8.71 | 8.13 |
+| avatar_text on avatar_backgroundSaved | 4.5 | 5.43 | 5.43 | 5.43 |
+| avatar_text on avatar_background2Saved | 4.5 | 5.43 | 5.43 | 5.43 |
+| avatar_text on avatar_backgroundArchived | 4.5 | 5.60 | 5.60 | 5.60 |
+| avatar_text on avatar_backgroundArchivedHidden | 4.5 | 5.60 | 5.60 | 5.60 |
+| avatar_text on avatar_backgroundRed | 4.5 | 4.70 | 4.70 | 4.70 |
+| avatar_text on avatar_backgroundOrange | 4.5 | 6.55 | 6.55 | 6.55 |
+| avatar_text on avatar_backgroundViolet | 4.5 | 6.61 | 6.61 | 6.61 |
+| avatar_text on avatar_backgroundGreen | 4.5 | 5.19 | 5.19 | 5.19 |
+| avatar_text on avatar_backgroundCyan | 4.5 | 4.83 | 4.83 | 4.83 |
+| avatar_text on avatar_backgroundBlue | 4.5 | 5.43 | 5.43 | 5.43 |
+| avatar_text on avatar_backgroundPink | 4.5 | 6.09 | 6.09 | 6.09 |
+| avatar_text on avatar_background2Red | 4.5 | 4.70 | 4.70 | 4.70 |
+| avatar_text on avatar_background2Orange | 4.5 | 6.55 | 6.55 | 6.55 |
+| avatar_text on avatar_background2Violet | 4.5 | 6.61 | 6.61 | 6.61 |
+| avatar_text on avatar_background2Green | 4.5 | 5.19 | 5.19 | 5.19 |
+| avatar_text on avatar_background2Cyan | 4.5 | 4.83 | 4.83 | 4.83 |
+| avatar_text on avatar_background2Blue | 4.5 | 5.43 | 5.43 | 5.43 |
+| avatar_text on avatar_background2Pink | 4.5 | 6.09 | 6.09 | 6.09 |
+| avatar_nameInMessageRed on chat_inBubble | 4.5 | 7.16 | 6.09 | 4.70 |
+| avatar_nameInMessageOrange on chat_inBubble | 4.5 | 9.43 | 8.03 | 6.55 |
+| avatar_nameInMessageViolet on chat_inBubble | 4.5 | 7.08 | 6.03 | 6.61 |
+| avatar_nameInMessageGreen on chat_inBubble | 4.5 | 11.73 | 9.98 | 5.19 |
+| avatar_nameInMessageCyan on chat_inBubble | 4.5 | 12.89 | 10.97 | 4.83 |
+| avatar_nameInMessageBlue on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| avatar_nameInMessagePink on chat_inBubble | 4.5 | 11.93 | 10.15 | 7.10 |
+| chat_serviceText on chat_serviceBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_serviceLink on chat_serviceBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_stickerNameText on chat_serviceBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_stickerReplyNameText on chat_serviceBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_stickerReplyMessageText on chat_serviceBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_stickerViaBotNameText on chat_serviceBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_botButtonText on chat_serviceBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_serviceIcon on chat_serviceBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_serviceText on chat_serviceBackgroundSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_serviceLink on chat_serviceBackgroundSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_serviceIcon on chat_serviceBackgroundSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_serviceText on chat_wallpaper | 4.5 | 10.87 | 9.97 | 7.34 |
+| chat_secretChatStatusText on chat_wallpaper | 4.5 | 10.87 | 9.97 | 7.34 |
+| chat_messageTextIn on chat_selectedBackground | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messageTextOut on chat_selectedBackground | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messageTextIn on chat_textSelectBackground | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messageTextIn on chat_inTextSelectionHighlight | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messageTextOut on chat_outTextSelectionHighlight/chat_outBubble | 4.5 | 6.54 | 5.73 | 9.65 |
+| chat_messageTextIn on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_messageLinkIn on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inPreviewInstantText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inForwardedNameText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inPsaNameText on chat_inBubble | 4.5 | 10.21 | 8.69 | 5.20 |
+| chat_inViaBotNameText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inReplyNameText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inReplyMessageText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inReplyMediaMessageText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inReplyMediaMessageSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inSiteNameText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inContactNameText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inContactPhoneText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inContactPhoneSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inTimeText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inTimeSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inAudioPerfomerText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inAudioPerfomerSelectedText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inAudioTitleText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inAudioDurationText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inAudioDurationSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inFileNameText on chat_inBubble | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_inFileInfoText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inFileInfoSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inVenueInfoText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inVenueInfoSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_inReactionButtonText on chat_inBubble | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_inPollCorrectAnswer on chat_inBubble | 3 | 10.21 | 8.69 | 3.92 |
+| chat_inPollWrongAnswer on chat_inBubble | 3 | 8.04 | 6.84 | 4.66 |
+| chat_inDownCall on chat_inBubble | 3 | 10.21 | 8.69 | 3.92 |
+| chat_inQuote on chat_inBubble | 3 | 9.90 | 8.43 | 5.43 |
+| chat_inSentClock on chat_inBubble | 3 | 9.44 | 8.71 | 8.13 |
+| chat_inSentClockSelected on chat_inBubble | 3 | 9.44 | 8.71 | 8.13 |
+| chat_inViews on chat_inBubble | 3 | 9.44 | 8.71 | 8.13 |
+| chat_inViewsSelected on chat_inBubble | 3 | 9.44 | 8.71 | 8.13 |
+| chat_inMenu on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inMenuSelected on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inInstant on chat_inBubble | 3 | 9.90 | 8.43 | 5.43 |
+| chat_inInstantSelected on chat_inBubble | 3 | 9.90 | 8.43 | 5.43 |
+| chat_inReplyLine on chat_inBubble | 3 | 9.90 | 8.43 | 5.43 |
+| chat_inPreviewLine on chat_inBubble | 3 | 9.90 | 8.43 | 5.43 |
+| chat_inAudioSeekbar on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inAudioSeekbarSelected on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inAudioSeekbarFill on chat_inBubble | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inVoiceSeekbar on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inVoiceSeekbarSelected on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_inVoiceSeekbarFill on chat_inBubble | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inLoader on chat_inBubble | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inLoaderSelected on chat_inBubble | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inLoaderPhoto on chat_inBubble | 3 | 4.97 | 4.23 | 3.67 |
+| chat_inLocationIcon on chat_inBubble | 3 | 5.55 | 5.57 | 5.60 |
+| chat_adminText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_adminSelectedText on chat_inBubble | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_messageTextIn on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_messageLinkIn on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inPreviewInstantText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inForwardedNameText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inPsaNameText on chat_inBubbleSelected | 4.5 | 9.31 | 8.03 | 4.94 |
+| chat_inViaBotNameText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inReplyNameText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inReplyMessageText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inReplyMediaMessageText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inReplyMediaMessageSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inSiteNameText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inContactNameText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inContactPhoneText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inContactPhoneSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inTimeText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inTimeSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inAudioPerfomerText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inAudioPerfomerSelectedText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inAudioTitleText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inAudioDurationText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inAudioDurationSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inFileNameText on chat_inBubbleSelected | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_inFileInfoText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inFileInfoSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inVenueInfoText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inVenueInfoSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_inReactionButtonText on chat_inBubbleSelected | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_inPollCorrectAnswer on chat_inBubbleSelected | 3 | 9.31 | 8.03 | 3.73 |
+| chat_inPollWrongAnswer on chat_inBubbleSelected | 3 | 7.33 | 6.33 | 4.43 |
+| chat_inDownCall on chat_inBubbleSelected | 3 | 9.31 | 8.03 | 3.73 |
+| chat_inQuote on chat_inBubbleSelected | 3 | 9.03 | 7.79 | 5.16 |
+| chat_inSentClock on chat_inBubbleSelected | 3 | 8.61 | 8.06 | 7.73 |
+| chat_inSentClockSelected on chat_inBubbleSelected | 3 | 8.61 | 8.06 | 7.73 |
+| chat_inViews on chat_inBubbleSelected | 3 | 8.61 | 8.06 | 7.73 |
+| chat_inViewsSelected on chat_inBubbleSelected | 3 | 8.61 | 8.06 | 7.73 |
+| chat_inMenu on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inMenuSelected on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inInstant on chat_inBubbleSelected | 3 | 9.03 | 7.79 | 5.16 |
+| chat_inInstantSelected on chat_inBubbleSelected | 3 | 9.03 | 7.79 | 5.16 |
+| chat_inReplyLine on chat_inBubbleSelected | 3 | 9.03 | 7.79 | 5.16 |
+| chat_inPreviewLine on chat_inBubbleSelected | 3 | 9.03 | 7.79 | 5.16 |
+| chat_inAudioSeekbar on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inAudioSeekbarSelected on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inAudioSeekbarFill on chat_inBubbleSelected | 3 | 4.53 | 3.91 | 3.49 |
+| chat_inVoiceSeekbar on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inVoiceSeekbarSelected on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_inVoiceSeekbarFill on chat_inBubbleSelected | 3 | 4.53 | 3.91 | 3.49 |
+| chat_inLoader on chat_inBubbleSelected | 3 | 4.53 | 3.91 | 3.49 |
+| chat_inLoaderSelected on chat_inBubbleSelected | 3 | 4.53 | 3.91 | 3.49 |
+| chat_inLoaderPhoto on chat_inBubbleSelected | 3 | 4.53 | 3.91 | 3.49 |
+| chat_inLocationIcon on chat_inBubbleSelected | 3 | 5.06 | 5.15 | 5.32 |
+| chat_adminText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_adminSelectedText on chat_inBubbleSelected | 4.5 | 8.61 | 8.06 | 7.73 |
+| chat_messageTextIn on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_messageLinkIn on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inPreviewInstantText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inForwardedNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inPsaNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.41 | 7.82 | 4.81 |
+| chat_inViaBotNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inReplyNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inReplyMessageText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inReplyMediaMessageText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inReplyMediaMessageSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inSiteNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inContactNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inContactPhoneText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inContactPhoneSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inTimeText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inTimeSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inAudioPerfomerText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inAudioPerfomerSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inAudioTitleText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inAudioDurationText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inAudioDurationSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inFileNameText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 14.27 | 12.04 | 16.54 |
+| chat_inFileInfoText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inFileInfoSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inVenueInfoText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inVenueInfoSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_inReactionButtonText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 9.13 | 7.58 | 5.03 |
+| chat_inPollCorrectAnswer on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.41 | 7.82 | 3.63 |
+| chat_inPollWrongAnswer on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 7.41 | 6.15 | 4.32 |
+| chat_inDownCall on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.41 | 7.82 | 3.63 |
+| chat_inQuote on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 7.58 | 5.03 |
+| chat_inSentClock on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.84 | 7.53 |
+| chat_inSentClockSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.84 | 7.53 |
+| chat_inViews on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.84 | 7.53 |
+| chat_inViewsSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 8.71 | 7.84 | 7.53 |
+| chat_inMenu on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inMenuSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inInstant on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 7.58 | 5.03 |
+| chat_inInstantSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 7.58 | 5.03 |
+| chat_inReplyLine on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 7.58 | 5.03 |
+| chat_inPreviewLine on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 9.13 | 7.58 | 5.03 |
+| chat_inAudioSeekbar on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inAudioSeekbarSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inAudioSeekbarFill on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.80 | 3.40 |
+| chat_inVoiceSeekbar on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inVoiceSeekbarSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_inVoiceSeekbarFill on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.80 | 3.40 |
+| chat_inLoader on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.80 | 3.40 |
+| chat_inLoaderSelected on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.80 | 3.40 |
+| chat_inLoaderPhoto on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 4.58 | 3.80 | 3.40 |
+| chat_inLocationIcon on chat_inBubbleSelectedOverlay/chat_inBubble | 3 | 5.12 | 5.01 | 5.18 |
+| chat_adminText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| chat_adminSelectedText on chat_inBubbleSelectedOverlay/chat_inBubble | 4.5 | 8.71 | 7.84 | 7.53 |
+| code_keyword on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_operator on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_constant on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_string on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_number on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_comment on chat_inCodeBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| code_function on chat_inCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_keyword on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_operator on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_constant on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_string on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_number on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| code_comment on chat_inArticleCodeBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| code_function on chat_inArticleCodeBackground | 4.5 | 12.89 | 10.97 | 6.20 |
+| chat_inReactionButtonTextSelected on chat_inReactionButtonBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_inContactIcon on chat_inContactBackground | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inMediaIcon on chat_inLoader | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inAudioProgress on chat_inLoader | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inFileProgress on chat_inLoader | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inMediaIconSelected on chat_inLoaderSelected | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inAudioSelectedProgress on chat_inLoaderSelected | 3 | 3.67 | 3.67 | 3.67 |
+| chat_inFileProgressSelected on chat_inLoaderSelected | 3 | 3.67 | 3.67 | 3.67 |
+| chat_msgIvButtonDefaultInText on chat_msgIvButtonDefaultIn | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_msgIvButtonDefaultInText on chat_msgIvButtonDefaultInPressed | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_msgIvButtonDefaultInlineInText on chat_msgIvButtonDefaultInlineIn | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_msgIvButtonDefaultInlineInText on chat_msgIvButtonDefaultInlineInPressed | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_msgIvButtonPrimaryInText on chat_msgIvButtonPrimaryIn | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_msgIvButtonPrimaryInText on chat_msgIvButtonPrimaryInPressed | 4.5 | 5.29 | 5.21 | 5.29 |
+| chat_msgIvButtonDangerInText on chat_msgIvButtonDangerIn | 4.5 | 8.04 | 6.84 | 4.66 |
+| chat_msgIvButtonDangerInText on chat_msgIvButtonDangerInPressed | 4.5 | 8.04 | 6.84 | 4.66 |
+| chat_msgIvButtonSuccessInText on chat_msgIvButtonSuccessIn | 4.5 | 10.21 | 8.69 | 5.20 |
+| chat_msgIvButtonSuccessInText on chat_msgIvButtonSuccessInPressed | 4.5 | 9.31 | 8.03 | 4.94 |
+| chat_messageTextOut on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messageLinkOut on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outPreviewInstantText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outForwardedNameText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outPsaNameText on chat_outBubble | 4.5 | 7.81 | 6.63 | 5.08 |
+| chat_outViaBotNameText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outReplyNameText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outReplyMessageText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outReplyMediaMessageText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outReplyMediaMessageSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outSiteNameText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outContactNameText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outContactPhoneText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outContactPhoneSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outAdminText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outAdminSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outTimeText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outTimeSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outAudioPerfomerText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outAudioPerfomerSelectedText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outAudioTitleText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outAudioDurationText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outAudioDurationSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outFileNameText on chat_outBubble | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_outFileInfoText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outFileInfoSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outVenueInfoText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outVenueInfoSelectedText on chat_outBubble | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_outReactionButtonText on chat_outBubble | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_outPollCorrectAnswer on chat_outBubble | 3 | 6.80 | 5.77 | 3.89 |
+| chat_outPollWrongAnswer on chat_outBubble | 3 | 5.35 | 4.55 | 3.49 |
+| chat_outUpCall on chat_outBubble | 3 | 6.80 | 5.77 | 3.89 |
+| chat_outQuote on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outSentCheck on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outSentCheckSelected on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outSentCheckRead on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outSentCheckReadSelected on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outSentClock on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outSentClockSelected on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outViews on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outViewsSelected on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_outMenu on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outMenuSelected on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outInstant on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outInstantSelected on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outReplyLine on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outReplyLine2 on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outPreviewLine on chat_outBubble | 3 | 6.60 | 5.60 | 5.31 |
+| chat_outAudioSeekbar on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outAudioSeekbarSelected on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outAudioSeekbarFill on chat_outBubble | 3 | 3.31 | 4.49 | 3.46 |
+| chat_outVoiceSeekbar on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outVoiceSeekbarSelected on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outVoiceSeekbarFill on chat_outBubble | 3 | 3.31 | 4.49 | 3.46 |
+| chat_outLoader on chat_outBubble | 3 | 3.31 | 4.49 | 3.46 |
+| chat_outLoaderSelected on chat_outBubble | 3 | 3.31 | 4.49 | 3.46 |
+| chat_outLocationIcon on chat_outBubble | 3 | 3.70 | 3.70 | 4.19 |
+| chat_outTextSelectionCursor on chat_outBubble | 3 | 6.29 | 5.79 | 6.08 |
+| chat_messageTextOut on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_messageLinkOut on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPreviewInstantText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outForwardedNameText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPsaNameText on chat_outBubbleSelected | 4.5 | 8.61 | 7.21 | 5.29 |
+| chat_outViaBotNameText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyNameText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyMessageText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outReplyMediaMessageText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outReplyMediaMessageSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outSiteNameText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outContactNameText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outContactPhoneText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outContactPhoneSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAdminText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAdminSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outTimeText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outTimeSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAudioPerfomerText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioPerfomerSelectedText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioTitleText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioDurationText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAudioDurationSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outFileNameText on chat_outBubbleSelected | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outFileInfoText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outFileInfoSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outVenueInfoText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outVenueInfoSelectedText on chat_outBubbleSelected | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outReactionButtonText on chat_outBubbleSelected | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPollCorrectAnswer on chat_outBubbleSelected | 3 | 7.49 | 6.28 | 4.05 |
+| chat_outPollWrongAnswer on chat_outBubbleSelected | 3 | 5.90 | 4.94 | 3.64 |
+| chat_outUpCall on chat_outBubbleSelected | 3 | 7.49 | 6.28 | 4.05 |
+| chat_outQuote on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outSentCheck on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckSelected on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckRead on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckReadSelected on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentClock on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentClockSelected on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outViews on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outViewsSelected on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outMenu on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outMenuSelected on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outInstant on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outInstantSelected on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyLine on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyLine2 on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outPreviewLine on chat_outBubbleSelected | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outAudioSeekbar on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outAudioSeekbarSelected on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outAudioSeekbarFill on chat_outBubbleSelected | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outVoiceSeekbar on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outVoiceSeekbarSelected on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outVoiceSeekbarFill on chat_outBubbleSelected | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLoader on chat_outBubbleSelected | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLoaderSelected on chat_outBubbleSelected | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLocationIcon on chat_outBubbleSelected | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outTextSelectionCursor on chat_outBubbleSelected | 3 | 6.93 | 6.29 | 6.34 |
+| chat_messageTextOut on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_messageLinkOut on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPreviewInstantText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outForwardedNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPsaNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 8.61 | 7.21 | 5.29 |
+| chat_outViaBotNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyMessageText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outReplyMediaMessageText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outReplyMediaMessageSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outSiteNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outContactNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outContactPhoneText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outContactPhoneSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAdminText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAdminSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outTimeText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outTimeSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAudioPerfomerText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioPerfomerSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioTitleText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outAudioDurationText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outAudioDurationSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outFileNameText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 11.36 | 9.66 | 13.93 |
+| chat_outFileInfoText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outFileInfoSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outVenueInfoText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outVenueInfoSelectedText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 6.93 | 6.29 | 6.34 |
+| chat_outReactionButtonText on chat_outBubbleSelectedOverlay/chat_outBubble | 4.5 | 7.26 | 6.09 | 5.53 |
+| chat_outPollCorrectAnswer on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.49 | 6.28 | 4.05 |
+| chat_outPollWrongAnswer on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 5.90 | 4.94 | 3.64 |
+| chat_outUpCall on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.49 | 6.28 | 4.05 |
+| chat_outQuote on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outSentCheck on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckRead on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentCheckReadSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentClock on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outSentClockSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outViews on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outViewsSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| chat_outMenu on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outMenuSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outInstant on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outInstantSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyLine on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outReplyLine2 on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outPreviewLine on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 7.26 | 6.09 | 5.53 |
+| chat_outAudioSeekbar on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outAudioSeekbarSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outAudioSeekbarFill on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outVoiceSeekbar on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outVoiceSeekbarSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outVoiceSeekbarFill on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLoader on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLoaderSelected on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 3.64 | 4.88 | 3.61 |
+| chat_outLocationIcon on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 4.07 | 4.02 | 4.36 |
+| chat_outTextSelectionCursor on chat_outBubbleSelectedOverlay/chat_outBubble | 3 | 6.93 | 6.29 | 6.34 |
+| code_keyword on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_operator on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_constant on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_string on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_number on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_comment on chat_outCodeBackground | 4.5 | 6.29 | 5.79 | 6.08 |
+| code_function on chat_outCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_keyword on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_operator on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_constant on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_string on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_number on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| code_comment on chat_outArticleCodeBackground | 4.5 | 6.29 | 5.79 | 6.08 |
+| code_function on chat_outArticleCodeBackground | 4.5 | 8.59 | 7.29 | 4.64 |
+| chat_outReactionButtonTextSelected on chat_outReactionButtonBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_outContactIcon on chat_outContactBackground | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outMediaIcon on chat_outLoader | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outAudioProgress on chat_outLoader | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outFileProgress on chat_outLoader | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outMediaIconSelected on chat_outLoaderSelected | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outAudioSelectedProgress on chat_outLoaderSelected | 3 | 3.67 | 6.75 | 4.63 |
+| chat_outFileProgressSelected on chat_outLoaderSelected | 3 | 3.67 | 6.75 | 4.63 |
+| chat_msgIvButtonDefaultOutText on chat_msgIvButtonDefaultOut | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_msgIvButtonDefaultOutText on chat_msgIvButtonDefaultOutPressed | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_msgIvButtonDefaultInlineOutText on chat_msgIvButtonDefaultInlineOut | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_msgIvButtonDefaultInlineOutText on chat_msgIvButtonDefaultInlineOutPressed | 4.5 | 9.03 | 7.79 | 5.16 |
+| chat_msgIvButtonPrimaryOutText on chat_msgIvButtonPrimaryOut | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_msgIvButtonPrimaryOutText on chat_msgIvButtonPrimaryOutPressed | 4.5 | 5.29 | 5.21 | 5.29 |
+| chat_msgIvButtonDangerOutText on chat_msgIvButtonDangerOut | 4.5 | 8.04 | 6.84 | 4.66 |
+| chat_msgIvButtonDangerOutText on chat_msgIvButtonDangerOutPressed | 4.5 | 8.04 | 6.84 | 4.66 |
+| chat_msgIvButtonSuccessOutText on chat_msgIvButtonSuccessOut | 4.5 | 10.21 | 8.69 | 5.20 |
+| chat_msgIvButtonSuccessOutText on chat_msgIvButtonSuccessOutPressed | 4.5 | 9.31 | 8.03 | 4.94 |
+| chat_compact_inTimeText on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_inAudioDuration on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_topicSeparatorText on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_pullingDownText on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_topicEmptyText on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_botButtonText on chat_compact_background | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_compact_replyText on chat_compact_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_inWaveform on chat_compact_background | 3 | 4.97 | 4.23 | 3.67 |
+| chat_compact_inWaveformBackground on chat_compact_background | 3 | 5.55 | 5.57 | 5.60 |
+| chat_compact_sideButtonIcon on chat_compact_background | 3 | 5.55 | 5.57 | 5.60 |
+| chat_compact_inTranscribeButton on chat_compact_background | 3 | 4.97 | 4.23 | 3.67 |
+| chat_compact_outTimeText on chat_compact_outBackground | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_compact_outAccent on chat_compact_outBackground | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_compact_outSecondaryText on chat_compact_outBackground | 4.5 | 6.29 | 5.79 | 6.08 |
+| chat_compact_spokenWord on chat_compact_outBackground | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_compact_outCheck on chat_compact_outBackground | 3 | 6.29 | 5.79 | 6.08 |
+| chat_compact_outAccentLight on chat_compact_outBackground | 3 | 3.70 | 3.70 | 4.19 |
+| chat_compact_outAccentFill on chat_compact_outBackground | 3 | 3.31 | 4.49 | 3.46 |
+| chat_compact_outTranscribeButton on chat_compact_outBackground | 3 | 3.31 | 4.49 | 3.46 |
+| chat_compact_outReplyText on chat_compact_outReplyBackground | 4.5 | 6.60 | 5.60 | 5.31 |
+| chat_compact_outReplyLine on chat_compact_outReplyBackground | 3 | 6.60 | 5.60 | 5.31 |
+| chat_compact_actionText on chat_compact_actionBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_compact_actionIcon on chat_compact_actionBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_compact_reactionText on chat_compact_reactionBackground | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_compact_reactionTextSelected on chat_compact_reactionBackgroundSelected | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_reactionServiceButtonTextSelected on chat_reactionServiceButtonBackgroundSelected | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_messagePanelText on chat_messagePanelBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_messagePanelHint on chat_messagePanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_replyPanelName on chat_messagePanelBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_searchPanelText on chat_messagePanelBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_fieldOverlayText on chat_messagePanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_recordTime on chat_messagePanelBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_recordVoiceCancel on chat_messagePanelBackground | 4.5 | 4.97 | 6.75 | 4.63 |
+| chat_messagePanelCursor on chat_messagePanelBackground | 3 | 9.44 | 8.71 | 8.13 |
+| chat_messagePanelSend on chat_messagePanelBackground | 3 | 3.94 | 3.35 | 4.63 |
+| chat_messagePanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_replyPanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_replyPanelClose on chat_messagePanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_searchPanelIcons on chat_messagePanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_messagePanelVoiceDelete on chat_messagePanelBackground | 3 | 8.04 | 6.84 | 4.66 |
+| chat_messagePanelCancelInlineBot on chat_messagePanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_topPanelTitle on chat_topPanelBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_topPanelMessage on chat_topPanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_topPanelClose on chat_topPanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_unreadMessagesStartText on chat_unreadMessagesStartBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_unreadMessagesStartArrowIcon on chat_unreadMessagesStartBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_emojiPanelTrendingTitle on chat_emojiPanelBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_emojiPanelTrendingDescription on chat_emojiPanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_emojiPanelEmptyText on chat_emojiPanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_emojiPanelStickerSetName on chat_emojiPanelBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_emojiPanelStickerSetNameHighlight on chat_emojiPanelBackground | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_emojiPanelIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_emojiBottomPanelIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_emojiPanelIconSelected on chat_emojiPanelBackground | 3 | 4.97 | 4.23 | 3.67 |
+| chat_emojiPanelBackspace on chat_emojiPanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_emojiPanelStickerSetNameIcon on chat_emojiPanelBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_emojiSearchIcon on chat_emojiSearchBackground | 3 | 5.06 | 5.15 | 5.05 |
+| chat_recordedVoicePlayPause on chat_recordedVoiceBackground | 3 | 4.53 | 3.91 | 3.32 |
+| chat_recordedVoiceProgress on chat_recordedVoiceBackground | 3 | 4.53 | 3.91 | 3.32 |
+| chat_recordedVoiceProgressInner on chat_recordedVoiceBackground | 3 | 5.06 | 5.15 | 5.05 |
+| chat_recordedVoiceDot on chat_recordedVoiceBackground | 3 | 7.33 | 6.33 | 4.21 |
+| key_chat_messagePanelVoiceLock on key_chat_messagePanelVoiceLockBackground | 3 | 5.55 | 5.57 | 5.60 |
+| chat_messagePanelVoiceDuration on chat_messagePanelVoiceBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_messagePanelVoicePressed on chat_messagePanelVoiceBackground | 3 | 4.63 | 4.63 | 4.63 |
+| chat_botKeyboardButtonText on chat_botKeyboardButtonBackground | 4.5 | 14.11 | 12.37 | 16.99 |
+| chat_botKeyboardButtonText on chat_botKeyboardButtonBackgroundPressed | 4.5 | 10.31 | 8.89 | 13.37 |
+| chat_mediaTimeText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 5.68 | 7.29 |
+| chat_mediaInfoText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 5.68 | 7.29 |
+| chat_secretTimeText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 5.68 | 7.29 |
+| chat_previewDurationText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 5.68 | 7.29 |
+| chat_previewGameText on chat_mediaTimeBackground/White | 4.5 | 7.29 | 5.68 | 7.29 |
+| chat_mediaSentCheck on chat_mediaTimeBackground/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaSentClock on chat_mediaTimeBackground/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaViews on chat_mediaTimeBackground/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaMenu on chat_mediaTimeBackground/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaLoaderPhotoIcon on chat_mediaLoaderPhoto/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaProgress on chat_mediaLoaderPhoto/White | 3 | 7.29 | 5.68 | 7.29 |
+| chat_mediaLoaderPhotoIconSelected on chat_mediaLoaderPhotoSelected/White | 3 | 10.72 | 8.14 | 10.72 |
+| chat_mediaProgress on chat_mediaLoaderPhotoSelected/White | 3 | 10.72 | 8.14 | 10.72 |
+| chat_gifSaveHintText on chat_gifSaveHintBackground/White | 4.5 | 11.19 | 9.36 | 11.19 |
+| undo_infoColor on undo_background/White | 4.5 | 12.49 | 10.42 | 12.49 |
+| undo_cancelColor on undo_background/White | 4.5 | 6.40 | 5.26 | 6.40 |
+| chat_mediaTimeText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 16.28 | 17.82 |
+| chat_mediaInfoText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 16.28 | 17.82 |
+| chat_secretTimeText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 16.28 | 17.82 |
+| chat_previewDurationText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 16.28 | 17.82 |
+| chat_previewGameText on chat_mediaTimeBackground/Black | 4.5 | 17.82 | 16.28 | 17.82 |
+| chat_mediaSentCheck on chat_mediaTimeBackground/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaSentClock on chat_mediaTimeBackground/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaViews on chat_mediaTimeBackground/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaMenu on chat_mediaTimeBackground/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaLoaderPhotoIcon on chat_mediaLoaderPhoto/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaProgress on chat_mediaLoaderPhoto/Black | 3 | 17.82 | 16.28 | 17.82 |
+| chat_mediaLoaderPhotoIconSelected on chat_mediaLoaderPhotoSelected/Black | 3 | 17.82 | 16.01 | 17.82 |
+| chat_mediaProgress on chat_mediaLoaderPhotoSelected/Black | 3 | 17.82 | 16.01 | 17.82 |
+| chat_gifSaveHintText on chat_gifSaveHintBackground/Black | 4.5 | 15.76 | 14.04 | 15.76 |
+| undo_infoColor on undo_background/Black | 4.5 | 15.75 | 13.88 | 15.75 |
+| undo_cancelColor on undo_background/Black | 4.5 | 8.07 | 7.01 | 8.07 |
+| voipgroup_nameText on voipgroup_listViewBackground | 4.5 | 15.48 | 13.38 | 15.48 |
+| voipgroup_listeningText on voipgroup_listViewBackground | 4.5 | 9.44 | 8.71 | 9.44 |
+| voipgroup_speakingText on voipgroup_listViewBackground | 4.5 | 10.21 | 8.69 | 10.21 |
+| voipgroup_lastSeenText on voipgroup_listViewBackground | 4.5 | 9.44 | 8.71 | 9.44 |
+| voipgroup_mutedByAdminIcon on voipgroup_listViewBackground | 3 | 8.04 | 6.84 | 8.04 |
+| voipgroup_mutedIcon on voipgroup_listViewBackground | 3 | 5.55 | 5.57 | 5.55 |
+| voipgroup_actionBarItems on voipgroup_actionBar | 3 | 17.82 | 15.30 | 17.82 |
+| voipgroup_nameText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 15.48 | 13.38 | 15.48 |
+| voipgroup_listeningText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 9.44 | 8.71 | 9.44 |
+| voipgroup_speakingText on voipgroup_listViewBackgroundUnscrolled | 4.5 | 10.21 | 8.69 | 10.21 |
+| voipgroup_lastSeenTextUnscrolled on voipgroup_listViewBackgroundUnscrolled | 4.5 | 9.44 | 8.71 | 9.44 |
+| voipgroup_mutedByAdminIcon on voipgroup_listViewBackgroundUnscrolled | 3 | 8.04 | 6.84 | 8.04 |
+| voipgroup_mutedIconUnscrolled on voipgroup_listViewBackgroundUnscrolled | 3 | 5.55 | 5.57 | 5.55 |
+| voipgroup_actionBarItems on voipgroup_actionBarUnscrolled | 3 | 17.82 | 15.30 | 17.82 |
+| voipgroup_leaveCallMenu on voipgroup_dialogBackground | 4.5 | 8.04 | 6.84 | 8.04 |
+| voipgroup_checkMenu on voipgroup_dialogBackground | 3 | 4.97 | 4.23 | 4.97 |
+| voipgroup_windowBackgroundWhiteInputField on voipgroup_dialogBackground | 3 | 5.55 | 5.57 | 5.55 |
+| voipgroup_windowBackgroundWhiteInputFieldActivated on voipgroup_dialogBackground | 3 | 9.44 | 8.71 | 9.44 |
+| voipgroup_searchText on voipgroup_searchBackground | 4.5 | 14.11 | 12.37 | 14.11 |
+| voipgroup_searchPlaceholder on voipgroup_searchBackground | 4.5 | 8.61 | 8.06 | 8.61 |
+| returnToCallText on returnToCallBackground | 4.5 | 15.48 | 13.38 | 15.48 |
+| returnToCallText on returnToCallMutedBackground | 4.5 | 14.11 | 12.37 | 14.11 |
+| profile_title on avatar_backgroundActionBarBlue | 4.5 | 15.48 | 13.38 | 17.88 |
+| profile_status on avatar_backgroundActionBarBlue | 4.5 | 9.44 | 8.71 | 8.13 |
+| avatar_subtitleInProfileBlue on avatar_backgroundActionBarBlue | 4.5 | 9.44 | 8.71 | 8.13 |
+| avatar_actionBarIconBlue on avatar_backgroundActionBarBlue | 3 | 5.55 | 5.57 | 5.60 |
+| inappPlayerTitle on inappPlayerBackground | 4.5 | 15.48 | 13.38 | 17.88 |
+| inappPlayerPerformer on inappPlayerBackground | 4.5 | 9.44 | 8.71 | 8.13 |
+| inappPlayerPlayPause on inappPlayerBackground | 3 | 4.97 | 4.23 | 3.67 |
+| inappPlayerClose on inappPlayerBackground | 3 | 5.55 | 5.57 | 5.60 |
+| player_actionBarTitle on player_background | 4.5 | 15.48 | 13.38 | 17.88 |
+| player_actionBarSubtitle on player_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| player_time on player_background | 4.5 | 9.44 | 8.71 | 8.13 |
+| player_button on player_background | 3 | 5.55 | 5.57 | 5.60 |
+| player_buttonActive on player_background | 3 | 4.97 | 4.23 | 3.67 |
+| player_actionBarItems on player_background | 3 | 5.55 | 5.57 | 5.60 |
+| player_progress on player_background | 3 | 4.97 | 4.23 | 3.67 |
+| player_progressBackground on player_background | 3 | 5.55 | 5.57 | 5.60 |
+| profile_tabText on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| profile_tabSelectedText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| location_sendLocationText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| location_sendLiveLocationText on windowBackgroundWhite | 4.5 | 10.21 | 8.69 | 5.20 |
+| groupcreate_hintText on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| picker_enabledButton on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| picker_disabledButton on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| featuredStickers_removeButtonText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| statisticChartSignature on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| statisticChartSignatureAlpha on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| statisticChartBackZoomColor on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| chat_attachContactText on windowBackgroundWhite | 4.5 | 9.90 | 8.43 | 5.43 |
+| chat_attachPermissionText on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| chat_attachActiveTab on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| chat_attachUnactiveTab on windowBackgroundWhite | 4.5 | 9.44 | 8.71 | 8.13 |
+| chat_addContact on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| chat_botSwitchToInlineText on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| telegram_color_text on windowBackgroundWhite | 4.5 | 4.97 | 6.75 | 4.63 |
+| telegram_color_dialogsLogo on windowBackgroundWhite | 4.5 | 15.48 | 13.38 | 17.88 |
+| calls_callReceivedGreenIcon on windowBackgroundWhite | 3 | 10.21 | 8.69 | 3.92 |
+| calls_callReceivedRedIcon on windowBackgroundWhite | 3 | 8.04 | 6.84 | 4.66 |
+| profile_creatorIcon on windowBackgroundWhite | 3 | 11.05 | 9.40 | 3.66 |
+| profile_tabSelectedLine on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| featuredStickers_addedIcon on windowBackgroundWhite | 3 | 10.21 | 8.69 | 3.92 |
+| location_liveLocationProgress on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| sharedMedia_startStopLoadIcon on windowBackgroundWhite | 3 | 4.97 | 4.23 | 3.67 |
+| chat_attachPermissionMark on windowBackgroundWhite | 3 | 8.04 | 6.84 | 4.66 |
+| chat_attachPermissionImage on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| chat_attachEmptyImage on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| groupcreate_cursor on windowBackgroundWhite | 3 | 9.44 | 8.71 | 8.13 |
+| statisticChartChevronColor on windowBackgroundWhite | 3 | 5.55 | 5.57 | 5.60 |
+| statisticChartLine_blue on windowBackgroundWhite | 3 | 9.90 | 8.43 | 5.43 |
+| statisticChartLine_green on windowBackgroundWhite | 3 | 11.73 | 9.98 | 5.19 |
+| statisticChartLine_red on windowBackgroundWhite | 3 | 7.16 | 6.09 | 4.70 |
+| statisticChartLine_golden on windowBackgroundWhite | 3 | 12.89 | 10.97 | 4.88 |
+| statisticChartLine_lightblue on windowBackgroundWhite | 3 | 11.93 | 10.15 | 7.10 |
+| statisticChartLine_lightgreen on windowBackgroundWhite | 3 | 11.73 | 9.98 | 5.19 |
+| statisticChartLine_orange on windowBackgroundWhite | 3 | 9.43 | 8.03 | 6.55 |
+| statisticChartLine_indigo on windowBackgroundWhite | 3 | 11.93 | 10.15 | 7.10 |
+| statisticChartLine_purple on windowBackgroundWhite | 3 | 7.08 | 6.03 | 6.61 |
+| statisticChartLine_cyan on windowBackgroundWhite | 3 | 12.89 | 10.97 | 4.83 |
+| glass_tabSelectedText on glass_targetMainTabs | 4.5 | 4.97 | 6.75 | 4.63 |
+| glass_tabUnselected on glass_targetMainTabs | 4.5 | 9.44 | 8.71 | 8.13 |
+| glass_defaultText on glass_targetMainTabs | 4.5 | 15.48 | 13.38 | 17.88 |
+| glass_defaultIcon on glass_targetMainTabs | 3 | 5.55 | 5.57 | 5.60 |
+| glass_tabSelected on glass_targetMainTabs | 3 | 4.97 | 4.23 | 3.67 |
+| sharedMedia_linkPlaceholderText on sharedMedia_linkPlaceholder | 4.5 | 8.61 | 8.06 | 7.34 |
+| share_linkText on share_linkBackground | 4.5 | 14.11 | 12.37 | 16.14 |
+| groupcreate_spanText on groupcreate_spanBackground | 4.5 | 10.31 | 8.89 | 13.37 |
+| groupcreate_spanDelete on groupcreate_spanBackground | 3 | 3.70 | 3.70 | 4.19 |
+| files_iconText on files_folderIconBackground | 4.5 | 5.43 | 5.43 | 5.43 |
+| files_folderIcon on files_folderIconBackground | 3 | 5.43 | 5.43 | 5.43 |
+| chats_archiveText on chats_archiveBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| chats_archiveIcon on chats_archiveBackground | 3 | 4.63 | 4.63 | 4.63 |
+| chats_archiveText on chats_archivePinBackground | 4.5 | 5.60 | 5.60 | 5.60 |
+| chats_archiveIcon on chats_archivePinBackground | 3 | 5.60 | 5.60 | 5.60 |
+| chats_archiveText on chats_archivePullDownBackground | 4.5 | 5.60 | 5.60 | 5.60 |
+| chats_archiveIcon on chats_archivePullDownBackground | 3 | 5.60 | 5.60 | 5.60 |
+| chats_archiveText on chats_archivePullDownBackgroundActive | 4.5 | 4.63 | 4.63 | 4.63 |
+| chats_archiveIcon on chats_archivePullDownBackgroundActive | 3 | 4.63 | 4.63 | 4.63 |
+| featuredStickers_buttonText on featuredStickers_addButton | 4.5 | 4.63 | 4.63 | 4.63 |
+| featuredStickers_buttonProgress on featuredStickers_addButton | 3 | 4.63 | 4.63 | 4.63 |
+| featuredStickers_buttonText on featuredStickers_addButtonPressed | 4.5 | 5.29 | 5.21 | 5.29 |
+| featuredStickers_buttonProgress on featuredStickers_addButtonPressed | 3 | 5.29 | 5.21 | 5.29 |
+| featuredStickers_buttonText on featuredStickers_addButton2 | 4.5 | 4.63 | 4.63 | 4.63 |
+| featuredStickers_buttonProgress on featuredStickers_addButton2 | 3 | 4.63 | 4.63 | 4.63 |
+| passport_authorizeText on passport_authorizeBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| passport_authorizeText on passport_authorizeBackgroundSelected | 4.5 | 5.29 | 5.21 | 5.29 |
+| chat_attachIcon on chat_attachGalleryBackground | 3 | 6.61 | 6.61 | 6.61 |
+| chat_attachIcon on chat_attachAudioBackground | 3 | 4.70 | 4.70 | 4.70 |
+| chat_attachIcon on chat_attachContactBackground | 3 | 5.43 | 5.43 | 5.43 |
+| chat_attachIcon on chat_attachLocationBackground | 3 | 5.19 | 5.19 | 5.19 |
+| chat_attachIcon on chat_attachPollBackground | 3 | 6.55 | 6.55 | 6.55 |
+| fastScrollText on fastScrollActive | 4.5 | 4.63 | 4.63 | 4.63 |
+| contacts_inviteText on contacts_inviteBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| windowBackgroundCheckText on windowBackgroundChecked | 4.5 | 4.63 | 4.63 | 4.63 |
+| buttonNeutralText on buttonNeutral | 4.5 | 14.11 | 12.37 | 16.99 |
+| picker_badgeText on picker_badge | 4.5 | 4.63 | 4.63 | 4.63 |
+| chat_goDownButtonCounter on chat_goDownButtonCounterBackground | 4.5 | 4.63 | 4.63 | 4.63 |
+| White on botKeyboard_button_primary | 4.5 | 4.63 | 4.63 | 4.63 |
+| White on botKeyboard_button_danger | 4.5 | 4.66 | 4.66 | 4.66 |
+| White on botKeyboard_button_success | 4.5 | 5.19 | 5.19 | 5.19 |
+| dialogFloatingIcon on dialogFloatingButton | 3 | 4.63 | 4.63 | 4.63 |
+| dialogFloatingIcon on dialogFloatingButtonPressed | 3 | 5.29 | 5.21 | 5.29 |
+| dialogCheckboxSquareCheck on dialogCheckboxSquareBackground | 3 | 3.67 | 3.67 | 3.67 |
+| dialogRoundCheckBoxCheck on dialogRoundCheckBox | 3 | 3.67 | 3.67 | 3.67 |
+| checkboxSquareCheck on checkboxSquareBackground | 3 | 3.67 | 3.67 | 3.67 |
+| checkboxCheck on checkbox | 3 | 3.67 | 3.67 | 3.67 |
+| switchTrackBlueThumb on switchTrackBlue | 3 | 3.28 | 4.67 | 5.60 |
+| switchTrackBlueThumbChecked on switchTrackBlueChecked | 3 | 3.67 | 3.67 | 3.67 |
+| chats_actionIcon on chats_actionBackground | 3 | 4.63 | 4.63 | 4.63 |
+| chats_actionIcon on chats_actionPressedBackground | 3 | 5.29 | 5.21 | 5.29 |
+| chats_sentErrorIcon on chats_sentError | 3 | 4.66 | 4.66 | 4.66 |
+| chat_sentErrorIcon on chat_sentError | 3 | 4.66 | 4.66 | 4.66 |
+| chats_verifiedCheck on chats_verifiedBackground | 3 | 3.67 | 6.75 | 4.63 |
+| profile_verifiedCheck on profile_verifiedBackground | 3 | 3.67 | 3.67 | 3.67 |
+| profile_actionIcon on profile_actionBackground | 3 | 5.55 | 5.57 | 5.60 |
+| profile_actionIcon on profile_actionPressedBackground | 3 | 5.06 | 5.15 | 5.32 |
+| chat_attachCheckBoxCheck on chat_attachCheckBoxBackground | 3 | 3.67 | 3.67 | 3.67 |
+| White on chat_messagePanelSend | 3 | 4.63 | 4.63 | 4.63 |
+| chat_compact_outAccentIcon on chat_compact_outAccentFill | 3 | 3.67 | 6.75 | 4.63 |
+| location_sendLocationIcon on location_sendLocationBackground | 3 | 4.63 | 4.63 | 4.63 |
+| location_sendLiveLocationIcon on location_sendLiveLocationBackground | 3 | 5.19 | 5.19 | 5.19 |
+| location_actionIcon on location_actionBackground | 3 | 5.55 | 5.57 | 5.60 |
+| location_actionActiveIcon on location_actionBackground | 3 | 4.97 | 4.23 | 3.67 |
+| location_actionIcon on location_actionPressedBackground | 3 | 5.06 | 5.15 | 5.32 |
+| location_actionActiveIcon on location_actionPressedBackground | 3 | 4.53 | 3.91 | 3.49 |
 
 <!-- contrast:end -->

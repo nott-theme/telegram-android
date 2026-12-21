@@ -21,10 +21,16 @@ function over(top, bottom) {
     Math.round(v * a + back[i] * (1 - a)).toString(16).padStart(2, '0')).join('').toUpperCase()
 }
 
+const contrast = (a, b) => {
+  const [low, high] = [a, b].map(luminance).sort((x, y) => x - y)
+  return (high + 0.05) / (low + 0.05)
+}
+
 function design(id) {
   const { colors: c, ansi } = variants[id]
-  const dark = id === 'nott'
-  const n = variants.nott.colors
+  const dark = variants[id].appearance === 'dark'
+  // Surfaces that stay dark in every theme take the dark variant's own colours, and Nótt's under Dagr.
+  const n = dark ? c : variants.nott.colors
   const d = variants.dagr.colors
   const fill = c['core-fill']
   const outOverlay = alpha(dark ? c.night : c.base, '20')
@@ -34,7 +40,13 @@ function design(id) {
     // Android writes the muted count in the same white as the regular one, so the muted badge
     // needs a fill that holds white: Muted on Nótt (5.5:1), Comment on Dagr (5.6:1).
     mutedBadge: dark ? c.muted : c.comment,
-    white: d.base, fill, accent: dark ? c.core : fill, outCore: dark ? c.core : fill,
+    // The off track of a switch holds a white thumb: Comment where white holds 3:1 on it, else Muted.
+    track: contrast(d.base, c.comment) >= 3 ? c.comment : c.muted,
+    // Rose as text is Core where Core holds 4.5:1 on Base (Nótt), else the Rose accent (Rökkr).
+    white: d.base, fill, accent: dark ? (contrast(c.core, c.base) >= 4.5 ? c.core : c.rose) : fill,
+    // A rose mark that also sits on Selection (your own messages, the selected chat): Core where it
+    // holds 3:1 there, else the Rose accent; Core fill on Dagr.
+    outCore: dark ? (contrast(c.core, c.selection) >= 3 ? c.core : c.rose) : fill,
     pressed: over(alpha(n.night, '14'), fill),
     hover: alpha(c.fg, '0F'), shadow: alpha(c.night, '0A'), fade: alpha(c.base, 'A3'),
     shade: alpha(c.night, '66'), cache: alpha(c.comment, '3F'),
@@ -58,6 +70,9 @@ function design(id) {
     darkSelectionScroll: alpha(n.selection, '82'), admin: alpha(n.selection, '7F'),
     adminOff: alpha(n.base, '33')
   }
+
+  // The glyph on such a mark: white where white holds 3:1 on it, else Base.
+  colors.outCoreIcon = contrast(colors.white, colors.outCore) >= 3 ? colors.white : c.base
 
   const theme = {}
   function set(role, names) {
@@ -100,11 +115,12 @@ function design(id) {
   set('fill', `windowBackgroundChecked fastScrollActive`)
   set('white', `windowBackgroundCheckText switchTrackBlueThumb switchTrackBlueThumbChecked
     checkboxSquareCheck checkboxCheck fastScrollText`)
+  set('track', `switchTrack switchTrackBlue switch2Track`)
   set('core', `progressCircle windowBackgroundWhiteBlueIcon switchTrackChecked switchTrackBlueChecked
     switch2TrackChecked checkboxSquareBackground radioBackgroundChecked checkbox`)
   set('hover', `listSelectorSDK21 switchTrackBlueSelector switchTrackBlueSelectorChecked`)
-  set('icon', `windowBackgroundWhiteInputField pollCreateIcons windowBackgroundWhiteGrayIcon switchTrack
-    switchTrackBlue switch2Track checkboxSquareUnchecked checkboxSquareDisabled
+  set('icon', `windowBackgroundWhiteInputField pollCreateIcons windowBackgroundWhiteGrayIcon
+    checkboxSquareUnchecked checkboxSquareDisabled
     radioBackground checkboxDisabled fastScrollInactive`)
   set('focus', `windowBackgroundWhiteInputFieldActivated`)
   set('night', `wallet_comment windowBackgroundGray graySection`)
@@ -192,7 +208,7 @@ function design(id) {
   set('mutedBadge', `chats_unreadCounterMuted chats_tabUnreadUnactiveBackground`)
   set('icon', `chats_pinnedIcon chats_sentClock chats_muteIcon chats_menuItemIcon`)
   set('white', `chats_unreadCounterText chats_archiveIcon chats_archiveText chats_sentErrorIcon
-    chats_verifiedCheck chats_mentionIcon chats_actionIcon`)
+    chats_mentionIcon chats_actionIcon`)
   set('fg', `chats_name chats_nameArchived chats_nameMessage chats_nameMessage_threeLines
     chats_menuItemText chats_menuName`)
   set('secret', `chats_secretName`)
@@ -247,7 +263,7 @@ function design(id) {
   set('outBlue', `chat_compact_outReplyLine chat_compact_outReplyText chat_compact_spokenWord
     chat_outSpokenWord chat_compact_outAccent`)
   set('outCore', `chat_compact_outTranscribeButton chat_compact_outAccentFill`)
-  set('white', `chat_compact_outAccentIcon chat_compact_reactionTextSelected`)
+  set('white', `chat_compact_reactionTextSelected`)
   set('line', `chat_compact_outAccentBorder`)
   set('raised', `chat_compact_reactionBackground`)
   set('fill', `chat_compact_reactionBackgroundSelected`)
@@ -273,7 +289,7 @@ function design(id) {
   set('base', `chat_serviceBackground`)
   set('hover', `chat_serviceBackgroundSelector`)
   set('darkText', `chat_mediaSentCheck chat_mediaSentClock chat_mediaViews chat_mediaMenu`)
-  set('white', `chat_inMediaIcon chat_outMediaIcon chat_inMediaIconSelected chat_outMediaIconSelected
+  set('white', `chat_inMediaIcon chat_inMediaIconSelected
     chat_sentErrorIcon`)
   set('mediaTime', `chat_mediaTimeBackground`)
   set('dangerFill', `chat_sentError`)
@@ -305,9 +321,9 @@ function design(id) {
     chat_inFileNameText chat_outFileNameText`)
   set('good', `chat_inPsaNameText`)
   set('outGreen', `chat_outPsaNameText`)
-  set('white', `chat_inAudioProgress chat_outAudioProgress chat_inAudioSelectedProgress
-    chat_outAudioSelectedProgress chat_inFileProgress chat_outFileProgress
-    chat_inFileProgressSelected chat_outFileProgressSelected`)
+  set('white', `chat_inAudioProgress chat_inAudioSelectedProgress
+    chat_inFileProgress
+    chat_inFileProgressSelected`)
   set('icon', `chat_inAudioSeekbar chat_outAudioSeekbar chat_inAudioSeekbarSelected
     chat_outAudioSeekbarSelected chat_inVoiceSeekbar chat_outVoiceSeekbar
     chat_inVoiceSeekbarSelected chat_outVoiceSeekbarSelected`)
@@ -343,7 +359,10 @@ function design(id) {
   set('photoPressed', `chat_mediaLoaderPhotoSelected`)
   set('darkText', `chat_mediaLoaderPhotoIcon chat_mediaLoaderPhotoIconSelected`)
   set('raised', `chat_inLocationBackground`)
-  set('white', `chat_inContactIcon chat_outContactIcon`)
+  set('outCoreIcon', `chats_verifiedCheck chat_outMediaIcon chat_outMediaIconSelected
+    chat_outAudioProgress chat_outAudioSelectedProgress chat_outFileProgress
+    chat_outFileProgressSelected chat_outContactIcon chat_compact_outAccentIcon`)
+  set('white', `chat_inContactIcon`)
 
   // Emoji and recording
   set('base', `chat_emojiPanelBackground chat_goDownButton`)
@@ -726,7 +745,9 @@ function checks(k, id) {
 
 const files = new Map()
 const tables = []
-for (const [id, name] of [['nott', 'Nótt'], ['dagr', 'Dagr']]) {
+const ids = ['nott', 'rokkr', 'dagr']
+for (const id of ids) {
+  const name = variants[id].name
   const file = 'NOTT ' + name + '.attheme'
   const source = design(id)
   const k = parse(source)
@@ -735,10 +756,11 @@ for (const [id, name] of [['nott', 'Nótt'], ['dagr', 'Dagr']]) {
   files.set(file, source)
   if (check) parse(read(file))
 }
-const [night, day] = tables
-const table = ['| Pair | Minimum | Nótt | Dagr |', '| --- | ---: | ---: | ---: |']
-for (const [label, [min, ratio]] of night) {
-  table.push('| ' + [label, min, ratio, day.get(label)[1]].join(' | ') + ' |')
+const [night] = tables
+const table = ['| Pair | Minimum | ' + ids.map(id => variants[id].name).join(' | ') + ' |',
+  '| --- | ---: | ' + ids.map(() => '---:').join(' | ') + ' |']
+for (const [label, [min]] of night) {
+  table.push('| ' + [label, min, ...tables.map(t => t.get(label)[1])].join(' | ') + ' |')
 }
 const doc = read('DESIGN.md')
 const region = /(<!-- contrast:start -->\n)[\s\S]*?(<!-- contrast:end -->)/
@@ -749,5 +771,5 @@ if (!process.exitCode) {
     if (check) assert(read(file) === content, file + ' is out of date')
     else writeFileSync(path(file), content)
   }
-  console.log('Both themes pass with ' + keys.length + ' keys and ' + night.size + ' contrast checks each.')
+  console.log('All three themes pass with ' + keys.length + ' keys and ' + night.size + ' contrast checks each.')
 }
